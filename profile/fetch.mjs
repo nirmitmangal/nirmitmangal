@@ -538,6 +538,41 @@ async function main() {
     data.pinnedNames,
     config.featuredRepos
   );
+
+  // Fetch up to 4 recent meaningful public commits from featured engineering repos
+  const headers = { 'User-Agent': 'nirmitmangal-profile-generator' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const recentActivity = [];
+  for (const repo of data.repositories.slice(0, 5)) {
+    if (repo.name.toLowerCase() === login.toLowerCase() || repo.name.toLowerCase() === 'first-repo') {
+      continue;
+    }
+    try {
+      const cRes = await fetch(
+        `https://api.github.com/repos/${login}/${repo.name}/commits?per_page=3`,
+        { headers }
+      );
+      if (cRes.ok) {
+        const commits = await cRes.json();
+        for (const c of Array.isArray(commits) ? commits : []) {
+          const msg = (c.commit?.message || '').split('\n')[0].trim();
+          if (!msg || /^update readme/i.test(msg)) continue;
+          recentActivity.push({
+            kind: 'commit',
+            repo: repo.name,
+            sha: (c.sha || '').slice(0, 7),
+            title: msg,
+            date: (c.commit?.author?.date || '').slice(0, 10),
+            url: c.html_url || `${repo.url}/commit/${c.sha}`,
+          });
+        }
+      }
+    } catch {
+      // Ignore individual repo commit fetch failure
+    }
+  }
+  recentActivity.sort((a, b) => b.date.localeCompare(a.date));
+  data.recentActivity = recentActivity.slice(0, 4);
   data.fetchedAt = new Date().toISOString();
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });

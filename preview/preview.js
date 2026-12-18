@@ -13,8 +13,6 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
 };
 
 const server = http.createServer(async (req, res) => {
@@ -22,8 +20,8 @@ const server = http.createServer(async (req, res) => {
     const reqPath = (req.url || '/').split('?')[0];
     let filePath;
 
-    if (reqPath === '/' || reqPath === '/index.html') {
-      filePath = path.join(__dirname, 'index.html');
+    if (reqPath === '/' || reqPath === '/index.html' || reqPath === '/preview.html') {
+      filePath = path.join(ROOT_DIR, 'preview.html');
     } else {
       const safeRel = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
       filePath = path.join(ROOT_DIR, safeRel);
@@ -49,5 +47,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`GitHub Profile Preview running at http://127.0.0.1:${PORT}`);
+  console.log(`Blueprint Preview running at http://127.0.0.1:${PORT}`);
 });

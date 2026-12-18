@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img">
+  <defs>
+    <pattern id="grid-hero-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56, 189, 248, 0.055)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounter {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes waveShift {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-60px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="258.5" rx="12" fill="#11161F" stroke="#263244" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="897" height="257" rx="11.5" fill="url(#grid-hero-dark)"/>
+  
+    
+    <path d="M 12 20 L 12 12 L 20 12" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 880 12 L 888 12 L 888 20" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 12 240 L 12 248 L 20 248" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 880 248 L 888 248 L 888 240" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+  
+    <!-- Left Column: Identity -->
+    <rect x="34" y="28" width="234" height="24" rx="6" fill="rgba(52, 211, 153, 0.14)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="48" cy="40" r="3.5" fill="#34D399" style="animation: pulseSoft 2.4s ease-in-out infinite"/>
+    <text x="59" y="43.5" class="mono" font-size="10" font-weight="700" fill="#34D399" letter-spacing="0.7">CCE · LNMIIT JAIPUR // YEAR 02</text>
+
+    <text x="34" y="100" class="sans" font-size="34" font-weight="800" fill="#F0F6FC" letter-spacing="1.8">NIRMIT MANGAL</text>
+    <text x="34" y="130" class="sans" font-size="16" font-weight="600" fill="#38BDF8">Software, AI &amp; Systems Builder</text>
+
+    <line x1="34" y1="150" x2="462" y2="150" stroke="#263244" stroke-width="1"/>
+
+    <text x="34" y="174" class="sans" font-size="13" fill="#F0F6FC">B.Tech Communication and Computer Engineering (CCE), LNMIIT</text>
+    <text x="34" y="196" class="mono" font-size="11.5" fill="#8B949E">Jaipur, India  ·  github.com/nirmitmangal</text>
+
+    <text x="34" y="232" class="mono" font-size="10" fill="#485569" letter-spacing="0.9">BLUEPRINT REV 2.0  //  SYSTEMS · AI · PROTOCOLS · PRODUCT</text>
+
+    <!-- Vertical Divider -->
+    <line x1="494" y1="24" x2="494" y2="236" stroke="#263244" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Right Column: Orbital System Topology -->
+    <text x="514" y="34" class="mono" font-size="9.5" fill="#485569" letter-spacing="0.8">SYS.TOPOLOGY // R:94</text>
+    <text x="866" y="34" text-anchor="end" class="mono" font-size="9.5" fill="#485569">[695, 130]</text>
+
+    <line x1="579" y1="130" x2="811" y2="130" stroke="#263244" stroke-width="1" stroke-dasharray="2 4"/>
+    <line x1="695" y1="18" x2="695" y2="242" stroke="#263244" stroke-width="1" stroke-dasharray="2 4"/>
+
+    <circle cx="695" cy="130" r="94" fill="none" stroke="#263244" stroke-width="1.2"/>
+    <circle cx="695" cy="130" r="66" fill="none" stroke="#263244" stroke-width="1" stroke-dasharray="4 5" style="transform-box:fill-box;transform-origin:center;animation: orbitSpin 48s linear infinite"/>
+    <circle cx="695" cy="130" r="36" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+
+    <text x="793" y="126" class="mono" font-size="8.5" fill="#485569">00°</text>
+    <text x="583" y="126" class="mono" font-size="8.5" fill="#485569">180°</text>
+
+    
+        <path d="M 695 130 Q 680.7 80.0 695.0 36.0" fill="none" stroke="#263244" stroke-width="1.25"/>
+        <path d="M 695 130 Q 680.7 80.0 695.0 36.0" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="6 12" style="animation: dashFlow 3.2s linear 0.00s infinite"/>
+        <circle cx="695.0" cy="36.0" r="5" fill="#11161F" stroke="#38BDF8" stroke-width="1.75"/>
+        <circle cx="695.0" cy="36.0" r="2" fill="#38BDF8" style="animation: pulseSoft 2.8s ease-in-out 0.00s infinite"/>
+        <text x="695.0" y="24.0" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">SYSTEMS</text>
+      
+        <path d="M 695 130 Q 738.1 100.9 784.4 101.0" fill="none" stroke="#263244" stroke-width="1.25"/>
+        <path d="M 695 130 Q 738.1 100.9 784.4 101.0" fill="none" stroke="#34D399" stroke-width="1.25" stroke-dasharray="6 12" style="animation: dashFlow 3.2s linear 0.45s infinite"/>
+        <circle cx="784.4" cy="101.0" r="5" fill="#11161F" stroke="#34D399" stroke-width="1.75"/>
+        <circle cx="784.4" cy="101.0" r="2" fill="#34D399" style="animation: pulseSoft 2.8s ease-in-out 0.45s infinite"/>
+        <text x="796.4" y="105.0" text-anchor="start" class="mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">AI</text>
+      
+        <path d="M 695 130 Q 736.0 162.0 750.3 206.0" fill="none" stroke="#263244" stroke-width="1.25"/>
+        <path d="M 695 130 Q 736.0 162.0 750.3 206.0" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="6 12" style="animation: dashFlow 3.2s linear 0.90s infinite"/>
+        <circle cx="750.3" cy="206.0" r="5" fill="#11161F" stroke="#38BDF8" stroke-width="1.75"/>
+        <circle cx="750.3" cy="206.0" r="2" fill="#38BDF8" style="animation: pulseSoft 2.8s ease-in-out 0.90s infinite"/>
+        <text x="762.3" y="224.0" text-anchor="start" class="mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">PROTOCOLS</text>
+      
+        <path d="M 695 130 Q 677.2 178.9 639.7 206.0" fill="none" stroke="#263244" stroke-width="1.25"/>
+        <path d="M 695 130 Q 677.2 178.9 639.7 206.0" fill="none" stroke="#F59E0B" stroke-width="1.25" stroke-dasharray="6 12" style="animation: dashFlow 3.2s linear 1.35s infinite"/>
+        <circle cx="639.7" cy="206.0" r="5" fill="#11161F" stroke="#F59E0B" stroke-width="1.75"/>
+        <circle cx="639.7" cy="206.0" r="2" fill="#F59E0B" style="animation: pulseSoft 2.8s ease-in-out 1.35s infinite"/>
+        <text x="627.7" y="224.0" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">PRODUCT</text>
+      
+        <path d="M 695 130 Q 643.0 128.2 605.6 101.0" fill="none" stroke="#263244" stroke-width="1.25"/>
+        <path d="M 695 130 Q 643.0 128.2 605.6 101.0" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="6 12" style="animation: dashFlow 3.2s linear 1.80s infinite"/>
+        <circle cx="605.6" cy="101.0" r="5" fill="#11161F" stroke="#38BDF8" stroke-width="1.75"/>
+        <circle cx="605.6" cy="101.0" r="2" fill="#38BDF8" style="animation: pulseSoft 2.8s ease-in-out 1.80s infinite"/>
+        <text x="593.6" y="105.0" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#8B949E" letter-spacing="0.8">INFRASTRUCTURE</text>
+      
+
+    <polygon points="714.1,119.0 714.1,141.0 695.0,152.0 675.9,141.0 675.9,119.0 695.0,108.0" fill="#161D29" stroke="#38BDF8" stroke-width="1.75"/>
+    <circle cx="695" cy="130" r="4" fill="#38BDF8"/>
+  
+</svg>

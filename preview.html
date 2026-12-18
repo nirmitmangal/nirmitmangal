@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nirmitmangal / README.md — Architectural Blueprint Preview</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0D1117;
+      --card: #11161F;
+      --border: #263244;
+      --text: #F0F6FC;
+      --secondary: #8B949E;
+      --accent: #38BDF8;
+    }
+    :root[data-theme="light"] {
+      --bg: #FFFFFF;
+      --card: #F6F8FA;
+      --border: #D0D7DE;
+      --text: #1F2328;
+      --secondary: #656D76;
+      --accent: #0284C7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    button.toggle {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      width: 100%;
+      max-width: 936px;
+      margin: 24px auto 56px;
+      padding: 0 20px;
+    }
+    .readme-box {
+      width: 100%;
+      max-width: 896px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h3 {
+      margin: 6px 0 0;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .row-2-center {
+      display: flex;
+      justify-content: center;
+    }
+    .row-2-center a {
+      width: calc(50% - 6px);
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    a { text-decoration: none; display: block; }
+    @media (max-width: 720px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      .row-2-center a { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>nirmitmangal / README.md · 896px Blueprint Preview</span>
+    </div>
+    <button id="themeBtn" class="toggle" type="button">Switch to Light Mode</button>
+  </header>
+  <main>
+    <div class="readme-box">
+      <img data-asset="hero" alt="Nirmit Mangal — Software, AI & Systems Builder" />
+      <img data-asset="stack" alt="Four-Layer Engineering Stack" />
+      <img data-asset="telemetry" alt="Engineering Telemetry — Timeline and Qualitative Radar" />
+      <h3>Featured Builds</h3>
+      <div class="row-2">
+        <a href="https://github.com/nirmitmangal/TRACEWRAITH" target="_blank" rel="noreferrer">
+          <img data-asset="tracewraith" alt="TRACEWRAITH — MCP Protocol Forensics Workbench" />
+        </a>
+        <a href="https://github.com/nirmitmangal/FIELDGUARD" target="_blank" rel="noreferrer">
+          <img data-asset="fieldguard" alt="FIELDGUARD — Privacy-First Wildlife Observation Platform" />
+        </a>
+      </div>
+      <div class="row-2-center">
+        <a href="https://github.com/nirmitmangal/paypal-intent" target="_blank" rel="noreferrer">
+          <img data-asset="paypal-intent" alt="PayPal Intent — Intention-Driven Commerce Agent" />
+        </a>
+      </div>
+      <img data-asset="contributions" alt="GitHub Contribution Activity" />
+      <img data-asset="metrics" alt="GitHub Profile Metrics and Language Distribution" />
+      <img data-asset="activity" alt="Recent Engineering Activity" />
+      <div class="row-3">
+        <a href="https://github.com/nirmitmangal" target="_blank" rel="noreferrer">
+          <img data-asset="social-github" alt="GitHub" />
+        </a>
+        <a href="https://www.linkedin.com/in/nirmit-mangal-tech" target="_blank" rel="noreferrer">
+          <img data-asset="social-linkedin" alt="LinkedIn" />
+        </a>
+        <a href="mailto:nirmitmangal7@gmail.com">
+          <img data-asset="social-email" alt="Email" />
+        </a>
+      </div>
+      <img data-asset="footer" alt="Blueprint Footer" />
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    let current = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+    function applyTheme(theme) {
+      current = theme;
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const key = img.getAttribute('data-asset');
+        img.src = `/assets/${key}-${theme}.svg`;
+      });
+    }
+
+    btn.addEventListener('click', () => {
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    applyTheme(current);
+  </script>
+</body>
+</html>

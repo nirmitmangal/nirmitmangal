@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img">
+  <defs>
+    <pattern id="grid-activity-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56, 189, 248, 0.055)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounter {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes waveShift {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-60px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="208.5" rx="12" fill="#11161F" stroke="#263244" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="897" height="207" rx="11.5" fill="url(#grid-activity-dark)"/>
+  
+    
+    <path d="M 12 20 L 12 12 L 20 12" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 880 12 L 888 12 L 888 20" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 12 190 L 12 198 L 20 198" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+    <path d="M 880 198 L 888 198 L 888 190" fill="none" stroke="#485569" stroke-width="1" opacity="0.6"/>
+  
+    <rect x="28" y="24" width="8" height="8" rx="2" fill="#34D399"/>
+    <text x="44" y="32" class="mono" font-size="11" font-weight="700" fill="#F0F6FC" letter-spacing="1">06 // RECENT ACTIVITY</text>
+    <text x="872" y="32" text-anchor="end" class="mono" font-size="9.5" fill="#8B949E">PUBLIC REPOSITORY COMMITS</text>
+    <line x1="28" y1="46" x2="872" y2="46" stroke="#263244" stroke-width="1"/>
+    
+        <circle cx="38" cy="72" r="3.5" fill="#34D399"/>
+        <text x="52" y="76" class="mono" font-size="10" fill="#38BDF8">5fc3a9b</text>
+        <rect x="110" y="64" width="87.5" height="17" rx="4" fill="#161D29" stroke="#263244"/>
+        <text x="153.75" y="76" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">TRACEWRAITH</text>
+        <text x="205.5" y="76" class="sans" font-size="11.5" fill="#8B949E">fix(security): upgrade Next.js to patched 15.5.29</text>
+        <text x="872" y="76" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-11-27</text>
+      
+        <circle cx="38" cy="104" r="3.5" fill="#38BDF8"/>
+        <text x="52" y="108" class="mono" font-size="10" fill="#38BDF8">d3e092b</text>
+        <rect x="110" y="96" width="87.5" height="17" rx="4" fill="#161D29" stroke="#263244"/>
+        <text x="153.75" y="108" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">TRACEWRAITH</text>
+        <text x="205.5" y="108" class="sans" font-size="11.5" fill="#8B949E">feat(kiroween): launch TRACEWRAITH Haunted Protocol Lab with Titan…</text>
+        <text x="872" y="108" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-11-27</text>
+      
+        <circle cx="38" cy="136" r="3.5" fill="#38BDF8"/>
+        <text x="52" y="140" class="mono" font-size="10" fill="#38BDF8">aec8472</text>
+        <rect x="110" y="128" width="87.5" height="17" rx="4" fill="#161D29" stroke="#263244"/>
+        <text x="153.75" y="140" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">TRACEWRAITH</text>
+        <text x="205.5" y="140" class="sans" font-size="11.5" fill="#8B949E">feat(branding): introduce TRACEWRAITH identity and logo integration</text>
+        <text x="872" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-11-27</text>
+      
+        <circle cx="38" cy="168" r="3.5" fill="#38BDF8"/>
+        <text x="52" y="172" class="mono" font-size="10" fill="#38BDF8">93a246b</text>
+        <rect x="110" y="160" width="81" height="17" rx="4" fill="#161D29" stroke="#263244"/>
+        <text x="150.5" y="172" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">FIELDGUARD</text>
+        <text x="199" y="172" class="sans" font-size="11.5" fill="#8B949E">feat: finalize FIELDGUARD hybrid AI hackathon submission</text>
+        <text x="872" y="172" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-11-19</text>
+      
+  
+</svg>

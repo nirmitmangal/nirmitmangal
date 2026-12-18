@@ -1,23 +1,16 @@
 {
   "name": "nirmitmangal-github-profile",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Animated contribution-square GitHub profile generator for nirmitmangal",
+  "description": "Architectural blueprint GitHub profile generator for nirmitmangal",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
     "fetch": "node profile/fetch.mjs",
-    "render": "node profile/render.mjs",
-    "build": "npm run fetch && npm run render",
+    "build": "node scripts/build-readme.ts",
     "preview": "node preview/preview.js",
     "test": "node --test tests/*.test.mjs"
-  },
-  "dependencies": {
-    "@fontsource/jetbrains-mono": "5.3.1",
-    "sharp": "0.35.6",
-    "simple-icons": "16.41.0",
-    "subset-font": "2.10.0"
   }
 }
