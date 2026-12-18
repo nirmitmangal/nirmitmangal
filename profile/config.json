@@ -1,0 +1,90 @@
+{
+  "username": "nirmitmangal",
+  "shortName": "NIRMIT",
+  "fullName": "Nirmit Mangal",
+  "handle": "N.CODINg",
+  "role": "B.Tech CSE @ LNMIIT · Software, AI & Systems Builder",
+  "location": "LNMIIT · Jaipur, India",
+  "avatarPath": "profile/avatar.jpg",
+  "initials": "NM",
+  "about": [
+    {
+      "hash": "5fc3a9b",
+      "head": true,
+      "message": "shipped TRACEWRAITH — MCP Protocol Forensics workbench",
+      "date": "Nov 2026"
+    },
+    {
+      "hash": "93a246b",
+      "head": false,
+      "message": "built FIELDGUARD — privacy-first wildlife AI with Firebase",
+      "date": "Nov 2026"
+    },
+    {
+      "hash": "56a9d99",
+      "head": false,
+      "message": "shipped paypal-intent — intention-driven commerce agent",
+      "date": "Nov 2026"
+    },
+    {
+      "hash": "60ae7d6",
+      "head": false,
+      "message": "building DSA, AI & full-stack engineering projects",
+      "date": "2026"
+    },
+    {
+      "hash": "b25089d",
+      "head": false,
+      "message": "init: B.Tech Computer Science @ LNMIIT",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "Python", "slug": "python" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "Firebase", "slug": "firebase" },
+    { "name": "Vite", "slug": "vite" },
+    { "name": "GSAP", "slug": "greensock" },
+    { "name": "Zod", "slug": "zod" },
+    { "name": "TanStack Query", "slug": "reactquery" },
+    { "name": "MCP", "slug": "modelcontextprotocol" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub Actions", "slug": "githubactions" }
+  ],
+  "featuredRepos": [
+    "TRACEWRAITH",
+    "FIELDGUARD",
+    "paypal-intent",
+    "nirmitmangal"
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "value": "@nirmitmangal",
+      "url": "https://github.com/nirmitmangal",
+      "slug": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "in/nirmit-mangal-tech",
+      "url": "https://www.linkedin.com/in/nirmit-mangal-tech",
+      "slug": "linkedin"
+    },
+    {
+      "label": "Email",
+      "value": "nirmitmangal7@gmail.com",
+      "url": "mailto:nirmitmangal7@gmail.com",
+      "slug": "gmail"
+    }
+  ],
+  "terminalFooter": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date"
+  }
+}
