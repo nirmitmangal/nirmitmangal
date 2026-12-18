@@ -64,7 +64,7 @@
         <rect x="135" y="124" width="42.5" height="24" rx="6" fill="#24100F" stroke="#2E1A1C"/>
         <text x="156.25" y="140" text-anchor="middle" class="mono" font-size="11.5" fill="#A98F8B">css</text>
       
-      <circle cx="512" cy="136" r="5.5" fill="#3178C6"/>
+      <circle cx="512" cy="136" r="5.5" fill="#3178c6"/>
       <text x="524" y="140" class="mono" font-size="12.5" fill="#FBF3EC">TypeScript</text>
     </g>
   
