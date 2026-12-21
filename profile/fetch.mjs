@@ -410,12 +410,12 @@ export function selectFeaturedProjects(repositories, pinnedNames, configFeatured
     pushRepo(byName.get(name.toLowerCase()));
   }
   for (const repo of repositories) {
-    if (selected.length >= 3) break;
+    if (selected.length >= 4) break;
     if (repo.name.toLowerCase() === 'first-repo' || repo.name.toLowerCase() === 'nirmitmangal') continue;
     pushRepo(repo);
   }
 
-  return selected.slice(0, 3);
+  return selected.slice(0, 4);
 }
 
 export async function collectGitHubData(login, configFeatured = [], token = null, fetchImpl = fetch) {

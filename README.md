@@ -51,6 +51,13 @@
       <img src="assets/paypal-intent-light.svg" alt="PayPal Intent — Intention-Driven Commerce Agent" width="49%" />
     </picture>
   </a>
+  <a href="https://github.com/nirmitmangal/ShipSignal">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/shipsignal-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/shipsignal-light.svg" />
+      <img src="assets/shipsignal-light.svg" alt="ShipSignal — Engineering Risk Command Center for Jira" width="49%" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">

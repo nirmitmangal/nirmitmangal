@@ -228,18 +228,41 @@ function renderStack(t: ThemeTokens): string {
   return svgDocument(900, 340, t, '', body, 'stack');
 }
 
-function renderTelemetry(t: ThemeTokens): string {
-  // Left: Multi-Branch Engineering Timeline
+function renderTelemetry(t: ThemeTokens, github: GithubDataShape): string {
+  // Left: Dynamic Multi-Branch Engineering Timeline from verified repositories
+  const accentCycle = [t.emerald, t.cyan, t.emerald, t.amber];
+  const repoEvents = (github.repositories || [])
+    .filter((r) => !['nirmitmangal', 'first-repo'].includes(r.name.toLowerCase()))
+    .slice(0, 4)
+    .map((r, idx) => {
+      const rawDesc = r.description || 'Public engineering repository';
+      const desc =
+        rawDesc.length <= 54
+          ? rawDesc
+          : `${rawDesc.slice(0, 53).replace(/\s+\S*$/, '').trimEnd()}…`;
+      return {
+        date: (r.pushedAt || r.createdAt || '').slice(0, 10) || '2026',
+        title: r.name === 'paypal-intent' ? 'PayPal Intent' : r.name,
+        desc,
+        color: accentCycle[idx % accentCycle.length],
+        branch: idx % 2 === 1 ? 20 : 0,
+      };
+    });
+
   const events = [
-    { date: '2026-11-27', title: 'TRACEWRAITH', desc: 'MCP Protocol Forensics Workbench (Next.js 15 / MCP)', color: t.cyan, branch: 0 },
-    { date: '2026-11-19', title: 'FIELDGUARD', desc: 'Privacy-first wildlife AI & EXIF scrubbing platform', color: t.emerald, branch: 22 },
-    { date: '2026-11-11', title: 'PayPal Intent', desc: 'Intention-driven commerce agent with approval gate', color: t.amber, branch: 22 },
-    { date: '2026-03-11', title: 'LNMIIT CCE', desc: 'B.Tech CCE foundation · DSA, systems & tooling', color: t.cyan, branch: 0 },
-  ];
+    ...repoEvents,
+    {
+      date: '2026-03-11',
+      title: 'LNMIIT CCE',
+      desc: 'B.Tech CCE foundation · DSA, systems & tooling',
+      color: t.cyan,
+      branch: 0,
+    },
+  ].slice(0, 5);
 
   const trunkX = 46;
-  const startY = 82;
-  const stepY = 48;
+  const startY = 72;
+  const stepY = 41;
 
   const timelineRows = events
     .map((ev, i) => {
@@ -247,14 +270,14 @@ function renderTelemetry(t: ThemeTokens): string {
       const nx = trunkX + ev.branch;
       const branchPath =
         ev.branch > 0
-          ? `<path d="M ${trunkX} ${y - 20} C ${trunkX} ${y - 4}, ${nx} ${y - 16}, ${nx} ${y}" fill="none" stroke="${ev.color}" stroke-width="1.5"/>`
+          ? `<path d="M ${trunkX} ${y - 18} C ${trunkX} ${y - 4}, ${nx} ${y - 14}, ${nx} ${y}" fill="none" stroke="${ev.color}" stroke-width="1.5"/>`
           : '';
       return `
         ${branchPath}
         <circle cx="${nx}" cy="${y}" r="4.5" fill="${t.card}" stroke="${ev.color}" stroke-width="2"/>
-        <text x="${nx + 14}" y="${y - 3}" class="mono" font-size="10" font-weight="700" fill="${ev.color}">${ev.date}</text>
-        <text x="${nx + 92}" y="${y - 3}" class="sans" font-size="12" font-weight="700" fill="${t.text}">${ev.title}</text>
-        <text x="${nx + 14}" y="${y + 13}" class="sans" font-size="10.5" fill="${t.secondary}">${esc(ev.desc)}</text>
+        <text x="${nx + 14}" y="${y - 3}" class="mono" font-size="9.5" font-weight="700" fill="${ev.color}">${esc(ev.date)}</text>
+        <text x="${nx + 90}" y="${y - 3}" class="sans" font-size="11.5" font-weight="700" fill="${t.text}">${esc(ev.title)}</text>
+        <text x="${nx + 14}" y="${y + 12}" class="sans" font-size="10" fill="${t.secondary}">${esc(ev.desc)}</text>
       `;
     })
     .join('');
@@ -321,7 +344,7 @@ function renderTelemetry(t: ThemeTokens): string {
     <text x="44" y="32" class="mono" font-size="10.5" font-weight="700" fill="${t.text}" letter-spacing="0.8">02 // ENGINEERING TIMELINE</text>
     <line x1="28" y1="46" x2="452" y2="46" stroke="${t.border}" stroke-width="1"/>
 
-    <line x1="${trunkX}" y1="${startY}" x2="${trunkX}" y2="${startY + 3 * stepY}" stroke="${t.border}" stroke-width="1.5"/>
+    <line x1="${trunkX}" y1="${startY}" x2="${trunkX}" y2="${startY + (events.length - 1) * stepY}" stroke="${t.border}" stroke-width="1.5"/>
     ${timelineRows}
 
     <!-- Vertical Divider -->
@@ -426,15 +449,15 @@ function renderFieldguard(t: ThemeTokens): string {
     <rect x="32" y="102" width="76" height="26" rx="4" fill="${t.card}" stroke="${t.border}"/>
     <text x="70" y="118.5" text-anchor="middle" class="mono" font-size="8.5" fill="${t.text}">RAW MEDIA</text>
 
-    <line x1="108" y1="115" x2="124" y2="115" stroke="${t.cyan}" stroke-width="1.3"/>
+    <line x1="108" y1="115" x2="124" y2="115" stroke="${t.cyan}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear infinite"/>
     <rect x="124" y="102" width="84" height="26" rx="4" fill="${t.amberSoft}" stroke="${t.amber}" stroke-opacity="0.6"/>
     <text x="166" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.amber}">EXIF SCRUB</text>
 
-    <line x1="208" y1="115" x2="224" y2="115" stroke="${t.cyan}" stroke-width="1.3"/>
+    <line x1="208" y1="115" x2="224" y2="115" stroke="${t.cyan}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.3s infinite"/>
     <rect x="224" y="102" width="82" height="26" rx="4" fill="${t.cyanSoft}" stroke="${t.cyan}" stroke-opacity="0.6"/>
     <text x="265" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.cyan}">SANITIZER</text>
 
-    <line x1="306" y1="115" x2="322" y2="115" stroke="${t.emerald}" stroke-width="1.3"/>
+    <line x1="306" y1="115" x2="322" y2="115" stroke="${t.emerald}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.6s infinite"/>
     <rect x="322" y="102" width="86" height="26" rx="4" fill="${t.emeraldSoft}" stroke="${t.emerald}" stroke-opacity="0.6"/>
     <text x="365" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.emerald}">PROTECTED</text>
 
@@ -459,15 +482,15 @@ function renderPaypalIntent(t: ThemeTokens): string {
     <rect x="32" y="102" width="76" height="26" rx="4" fill="${t.card}" stroke="${t.border}"/>
     <text x="70" y="118.5" text-anchor="middle" class="mono" font-size="8.5" fill="${t.text}">USER INTENT</text>
 
-    <line x1="108" y1="115" x2="124" y2="115" stroke="${t.cyan}" stroke-width="1.3"/>
+    <line x1="108" y1="115" x2="124" y2="115" stroke="${t.cyan}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear infinite"/>
     <rect x="124" y="102" width="80" height="26" rx="4" fill="${t.cyanSoft}" stroke="${t.cyan}" stroke-opacity="0.6"/>
     <text x="164" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.cyan}">PROPOSAL</text>
 
-    <line x1="204" y1="115" x2="220" y2="115" stroke="${t.amber}" stroke-width="1.3"/>
+    <line x1="204" y1="115" x2="220" y2="115" stroke="${t.amber}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.3s infinite"/>
     <rect x="220" y="102" width="90" height="26" rx="4" fill="${t.amberSoft}" stroke="${t.amber}" stroke-width="1.3"/>
     <text x="265" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.amber}">APPROVAL GATE</text>
 
-    <line x1="310" y1="115" x2="326" y2="115" stroke="${t.emerald}" stroke-width="1.3"/>
+    <line x1="310" y1="115" x2="326" y2="115" stroke="${t.emerald}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.6s infinite"/>
     <rect x="326" y="102" width="82" height="26" rx="4" fill="${t.emeraldSoft}" stroke="${t.emerald}" stroke-opacity="0.6"/>
     <text x="367" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.emerald}">EXECUTION</text>
 
@@ -481,6 +504,39 @@ function renderPaypalIntent(t: ThemeTokens): string {
     'PayPal Intent',
     'Intention-driven commerce agent with explicit user-controlled approval',
     ['TypeScript', 'Express', 'PayPal SDK'],
+    schematic
+  );
+}
+
+function renderShipSignal(t: ThemeTokens): string {
+  const schematic = `
+    <rect x="32" y="102" width="76" height="26" rx="4" fill="${t.card}" stroke="${t.border}"/>
+    <text x="70" y="118.5" text-anchor="middle" class="mono" font-size="8.5" fill="${t.text}">JIRA / FORGE</text>
+
+    <line x1="108" y1="115" x2="124" y2="115" stroke="${t.cyan}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear infinite"/>
+    <rect x="124" y="102" width="84" height="26" rx="4" fill="${t.cyanSoft}" stroke="${t.cyan}" stroke-opacity="0.6"/>
+    <text x="166" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.cyan}">RISK RULES</text>
+
+    <line x1="208" y1="115" x2="224" y2="115" stroke="${t.amber}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.3s infinite"/>
+    <rect x="224" y="102" width="88" height="26" rx="4" fill="${t.amberSoft}" stroke="${t.amber}" stroke-opacity="0.6"/>
+    <text x="268" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.amber}">BLAST GRAPH</text>
+
+    <line x1="312" y1="115" x2="328" y2="115" stroke="${t.emerald}" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.6s infinite"/>
+    <rect x="328" y="102" width="80" height="26" rx="4" fill="${t.emeraldSoft}" stroke="${t.emerald}" stroke-opacity="0.6"/>
+    <text x="368" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="${t.emerald}">RECOVERY</text>
+
+    <text x="166" y="152" text-anchor="middle" class="mono" font-size="8" fill="${t.cyan}">DETECT + EVIDENCE CITATIONS</text>
+    <text x="338" y="152" text-anchor="middle" class="mono" font-size="8" fill="${t.emerald}">ROVO MCP · READ-ONLY</text>
+    <line x1="48" y1="164" x2="394" y2="164" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
+    <text x="221" y="174" text-anchor="middle" class="mono" font-size="8" fill="${t.secondary}">SCENARIO SLIP SIMULATOR · ZERO JIRA WRITES</text>
+  `;
+  return projectFrame(
+    t,
+    'shipsignal',
+    'ENGINEERING RISK COMMAND',
+    'ShipSignal',
+    'Evidence-backed Jira dependency map, blocker analysis & recovery',
+    ['Atlassian Forge', 'React 19', 'XYFlow'],
     schematic
   );
 }
@@ -661,6 +717,12 @@ interface GithubDataShape {
     stars?: number;
   };
   languages?: Array<{ name: string; percent: number; color: string }>;
+  repositories?: Array<{
+    name: string;
+    description?: string | null;
+    pushedAt?: string | null;
+    createdAt?: string | null;
+  }>;
   calendar?: {
     totalContributions?: number;
     weeks?: ContributionWeek[];
@@ -840,6 +902,13 @@ function generateReadme(hasActivity: boolean): string {
       <img src="assets/paypal-intent-light.svg" alt="PayPal Intent — Intention-Driven Commerce Agent" width="49%" />
     </picture>
   </a>
+  <a href="https://github.com/nirmitmangal/ShipSignal">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/shipsignal-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/shipsignal-light.svg" />
+      <img src="assets/shipsignal-light.svg" alt="ShipSignal — Engineering Risk Command Center for Jira" width="49%" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -920,10 +989,11 @@ async function main() {
     const files: Array<[string, string]> = [
       [`hero-${mode}.svg`, renderHero(t)],
       [`stack-${mode}.svg`, renderStack(t)],
-      [`telemetry-${mode}.svg`, renderTelemetry(t)],
+      [`telemetry-${mode}.svg`, renderTelemetry(t, github)],
       [`tracewraith-${mode}.svg`, renderTracewraith(t)],
       [`fieldguard-${mode}.svg`, renderFieldguard(t)],
       [`paypal-intent-${mode}.svg`, renderPaypalIntent(t)],
+      [`shipsignal-${mode}.svg`, renderShipSignal(t)],
       [`contributions-${mode}.svg`, renderContributions(t, weeks, github.calendar?.totalContributions)],
       [`metrics-${mode}.svg`, renderMetrics(t, github)],
       [`social-github-${mode}.svg`, renderSocialPill(t, 'social-gh', 'GitHub', '@nirmitmangal', GITHUB_PATH)],

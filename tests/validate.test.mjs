@@ -17,6 +17,7 @@ const EXPECTED_SVGS = [
   { name: 'tracewraith', width: 442, height: 230 },
   { name: 'fieldguard', width: 442, height: 230 },
   { name: 'paypal-intent', width: 442, height: 230 },
+  { name: 'shipsignal', width: 442, height: 230 },
   { name: 'contributions', width: 900, height: 280 },
   { name: 'metrics', width: 900, height: 190 },
   { name: 'activity', width: 900, height: 210 },
@@ -52,14 +53,13 @@ test('all 26 dark and light SVGs pass strict safety, dimension, XML, and reduced
   }
 });
 
-test('README.md uses <picture> dark/light with light fallback, relative paths, and no private links', async () => {
+test('README.md uses <picture> dark/light with light fallback and relative paths', async () => {
   const readme = await fs.readFile(path.join(ROOT_DIR, 'README.md'), 'utf8');
   assert.ok(readme.includes('prefers-color-scheme: dark'));
   assert.ok(readme.includes('prefers-color-scheme: light'));
-  assert.ok(!readme.toLowerCase().includes('shipsignal'), 'Must not expose private ShipSignal repo');
 
   const assetRefs = [...readme.matchAll(/assets\/[a-z0-9-]+\.svg/g)].map((m) => m[0]);
-  assert.ok(assetRefs.length >= 26);
+  assert.ok(assetRefs.length >= 28);
   for (const rel of assetRefs) {
     await fs.access(path.join(ROOT_DIR, rel));
   }

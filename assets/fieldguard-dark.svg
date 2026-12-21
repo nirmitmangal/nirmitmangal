@@ -60,15 +60,15 @@
     <rect x="32" y="102" width="76" height="26" rx="4" fill="#11161F" stroke="#263244"/>
     <text x="70" y="118.5" text-anchor="middle" class="mono" font-size="8.5" fill="#F0F6FC">RAW MEDIA</text>
 
-    <line x1="108" y1="115" x2="124" y2="115" stroke="#38BDF8" stroke-width="1.3"/>
+    <line x1="108" y1="115" x2="124" y2="115" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear infinite"/>
     <rect x="124" y="102" width="84" height="26" rx="4" fill="rgba(245, 158, 11, 0.14)" stroke="#F59E0B" stroke-opacity="0.6"/>
     <text x="166" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#F59E0B">EXIF SCRUB</text>
 
-    <line x1="208" y1="115" x2="224" y2="115" stroke="#38BDF8" stroke-width="1.3"/>
+    <line x1="208" y1="115" x2="224" y2="115" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.3s infinite"/>
     <rect x="224" y="102" width="82" height="26" rx="4" fill="rgba(56, 189, 248, 0.14)" stroke="#38BDF8" stroke-opacity="0.6"/>
     <text x="265" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#38BDF8">SANITIZER</text>
 
-    <line x1="306" y1="115" x2="322" y2="115" stroke="#34D399" stroke-width="1.3"/>
+    <line x1="306" y1="115" x2="322" y2="115" stroke="#34D399" stroke-width="1.3" stroke-dasharray="3 4" style="animation: dashFlow 2s linear 0.6s infinite"/>
     <rect x="322" y="102" width="86" height="26" rx="4" fill="rgba(52, 211, 153, 0.14)" stroke="#34D399" stroke-opacity="0.6"/>
     <text x="365" y="118.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#34D399">PROTECTED</text>
 
