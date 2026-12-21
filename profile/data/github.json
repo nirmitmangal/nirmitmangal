@@ -11,7 +11,7 @@
     "publicRepos": 6
   },
   "stats": {
-    "commits": 51,
+    "commits": 52,
     "pullRequests": 1,
     "issues": 0,
     "stars": 0,
@@ -2447,7 +2447,7 @@
             "weekday": 0
           },
           {
-            "contributionCount": 3,
+            "contributionCount": 4,
             "date": "2026-12-21",
             "color": "#40c463",
             "weekday": 1
@@ -2455,7 +2455,7 @@
         ]
       }
     ],
-    "totalContributions": 59,
+    "totalContributions": 60,
     "currentStreak": 1,
     "longestStreak": 3,
     "longestStreakStart": "2026-11-27",
@@ -2469,7 +2469,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-11-28T18:58:30Z",
-      "pushedAt": "2026-12-21T10:52:30Z",
+      "pushedAt": "2026-12-21T11:02:37Z",
       "updatedAt": "2026-12-18T09:50:33Z",
       "primaryLanguage": {
         "name": "JavaScript",
@@ -2645,6 +2645,29 @@
         "JavaScript": 7941,
         "CSS": 1506,
         "HTML": 1109
+      }
+    },
+    {
+      "name": "ShipSignal",
+      "description": "Engineering Risk Command Center for Jira",
+      "url": "https://github.com/nirmitmangal/ShipSignal",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-18T10:18:24Z",
+      "pushedAt": "2026-12-21T10:24:12Z",
+      "updatedAt": "2026-12-18T21:33:33Z",
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "topics": [],
+      "languages": {
+        "TypeScript": 814161,
+        "Python": 109421,
+        "JavaScript": 29458,
+        "CSS": 3302,
+        "HTML": 340,
+        "Shell": 185
       }
     }
   ],
