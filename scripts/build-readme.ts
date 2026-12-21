@@ -681,10 +681,10 @@ export function renderMetrics(t: ThemeTokens, github: GithubDataShape): string {
   const langs = github.languages || [];
 
   const cards = [
-    { label: 'PUBLIC REPOSITORIES', value: user.publicRepos ?? 0, accent: t.cyan },
-    { label: 'FOLLOWERS', value: user.followers ?? 0, accent: t.text },
-    { label: 'FOLLOWING', value: user.following ?? 0, accent: t.text },
-    { label: 'PUBLIC STARS', value: stats.stars ?? 0, accent: t.emerald },
+    { label: 'PUBLIC REPOSITORIES', value: user.publicRepos ?? '—', accent: t.cyan },
+    { label: 'FOLLOWERS', value: user.followers ?? '—', accent: t.text },
+    { label: 'FOLLOWING', value: user.following ?? '—', accent: t.text },
+    { label: 'PUBLIC STARS', value: stats.stars ?? '—', accent: t.emerald },
   ]
     .map((m, idx) => {
       const mx = 28 + idx * 214;

@@ -1,31 +1,37 @@
-name: Update Profile Cards
+name: Update Profile README
 
 on:
   schedule:
+    # Daily refresh at 02:00 UTC (07:30 IST)
     - cron: '0 2 * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types:
+      - profile-refresh
   push:
     branches:
       - main
     paths:
-      - 'profile/config.json'
-      - 'profile/avatar.jpg'
+      - 'scripts/**'
       - 'profile/fetch.mjs'
-      - 'profile/render.mjs'
-      - 'profile/lib/**'
-      - '.github/workflows/profile-cards.yml'
+      - 'profile/config.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/update-profile.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: profile-cards-update
+  group: update-profile-readme
   cancel-in-progress: true
 
 jobs:
   update-profile:
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && github.actor != 'github-actions[bot]'"
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,25 +45,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch GitHub profile data
+      - name: Fetch live GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_GH_TOKEN: ${{ secrets.PROFILE_GH_TOKEN }}
         run: npm run fetch
 
-      - name: Render dark and light profile cards
-        run: npm run render
+      - name: Build SVG assets and README.md
+        run: npm run build
 
-      - name: Run validation tests
+      - name: Run validation and collector tests
         run: npm test
 
-      - name: Commit updated cards and data if changed
+      - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/data/github.json profile/cards/ README.md
+          git add profile/data/github.json assets/ README.md
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(profile): update animated profile cards [skip ci]"
+          git commit -m "chore(profile): refresh GitHub activity [skip ci]"
           git push

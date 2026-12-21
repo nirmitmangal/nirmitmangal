@@ -1,97 +1,51 @@
 {
   "mode": "rest-unauthenticated",
   "isSample": false,
-  "statsPartial": false,
   "user": {
     "login": "nirmitmangal",
     "name": "N.CODINg",
     "bio": null,
     "location": null,
-    "followers": 1,
+    "followers": 3,
     "following": 3,
-    "publicRepos": 5
+    "publicRepos": 6
   },
   "stats": {
-    "commits": 49,
-    "pullRequests": 1,
-    "issues": 0,
+    "commits": 58,
+    "pullRequests": null,
+    "issues": null,
     "stars": 0,
-    "publicRepos": 5
+    "publicRepos": 6
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 1471068,
-      "percent": 88,
+      "bytes": 2337191,
+      "percent": 87,
       "color": "#3178C6"
     },
     {
-      "name": "JavaScript",
-      "bytes": 99122,
-      "percent": 6,
-      "color": "#F1E05A"
-    },
-    {
       "name": "Python",
-      "bytes": 74722,
-      "percent": 5,
+      "bytes": 184143,
+      "percent": 7,
       "color": "#3572A5"
     },
     {
+      "name": "JavaScript",
+      "bytes": 129020,
+      "percent": 5,
+      "color": "#F1E05A"
+    },
+    {
       "name": "CSS",
-      "bytes": 18069,
+      "bytes": 21371,
       "percent": 1,
       "color": "#563D7C"
     }
   ],
   "calendar": {
+    "available": true,
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "date": "2025-12-14",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 0
-          },
-          {
-            "date": "2025-12-15",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 1
-          },
-          {
-            "date": "2025-12-16",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 2
-          },
-          {
-            "date": "2025-12-17",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 3
-          },
-          {
-            "date": "2025-12-18",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 4
-          },
-          {
-            "date": "2025-12-19",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 5
-          },
-          {
-            "date": "2025-12-20",
-            "level": 0,
-            "contributionCount": 0,
-            "weekday": 6
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -620,7 +574,7 @@
           },
           {
             "date": "2026-03-11",
-            "level": 3,
+            "level": 2,
             "contributionCount": 4,
             "weekday": 3
           },
@@ -2202,7 +2156,7 @@
           },
           {
             "date": "2026-11-07",
-            "level": 2,
+            "level": 1,
             "contributionCount": 2,
             "weekday": 6
           }
@@ -2316,7 +2270,7 @@
           },
           {
             "date": "2026-11-24",
-            "level": 4,
+            "level": 3,
             "contributionCount": 5,
             "weekday": 2
           },
@@ -2334,7 +2288,7 @@
           },
           {
             "date": "2026-11-27",
-            "level": 3,
+            "level": 2,
             "contributionCount": 4,
             "weekday": 5
           },
@@ -2350,7 +2304,7 @@
         "contributionDays": [
           {
             "date": "2026-11-29",
-            "level": 4,
+            "level": 3,
             "contributionCount": 6,
             "weekday": 0
           },
@@ -2442,13 +2396,13 @@
         "contributionDays": [
           {
             "date": "2026-12-13",
-            "level": 4,
+            "level": 3,
             "contributionCount": 6,
             "weekday": 0
           },
           {
             "date": "2026-12-14",
-            "level": 4,
+            "level": 3,
             "contributionCount": 5,
             "weekday": 1
           },
@@ -2472,14 +2426,36 @@
           },
           {
             "date": "2026-12-18",
-            "level": 3,
-            "contributionCount": 4,
+            "level": 4,
+            "contributionCount": 9,
             "weekday": 5
+          },
+          {
+            "date": "2026-12-19",
+            "level": 1,
+            "contributionCount": 2,
+            "weekday": 6
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-12-20",
+            "level": 0,
+            "contributionCount": 0,
+            "weekday": 0
+          },
+          {
+            "date": "2026-12-21",
+            "level": 1,
+            "contributionCount": 2,
+            "weekday": 1
           }
         ]
       }
     ],
-    "totalContributions": 49,
+    "totalContributions": 58,
     "currentStreak": 1,
     "longestStreak": 3,
     "longestStreakStart": "2026-11-27",
@@ -2487,20 +2463,46 @@
   },
   "repositories": [
     {
+      "name": "ShipSignal",
+      "description": "Engineering Risk Command Center for Jira",
+      "url": "https://github.com/nirmitmangal/ShipSignal",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-18T10:18:24Z",
+      "pushedAt": "2026-12-21T10:24:12Z",
+      "updatedAt": "2026-12-18T21:33:33Z",
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178C6"
+      },
+      "topics": [],
+      "languages": {
+        "TypeScript": 814161,
+        "Python": 109421,
+        "JavaScript": 29458,
+        "CSS": 3302,
+        "HTML": 340,
+        "Shell": 185
+      }
+    },
+    {
       "name": "nirmitmangal",
       "description": "My GitHub profile",
       "url": "https://github.com/nirmitmangal/nirmitmangal",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-18T09:50:50Z",
+      "createdAt": "2026-11-28T18:58:30Z",
+      "pushedAt": "2026-12-18T10:50:54Z",
+      "updatedAt": "2026-12-18T09:50:33Z",
       "primaryLanguage": {
         "name": "JavaScript",
         "color": "#F1E05A"
       },
       "topics": [],
       "languages": {
-        "JavaScript": 56173,
-        "HTML": 4567
+        "JavaScript": 56613,
+        "TypeScript": 51962,
+        "HTML": 5536
       }
     },
     {
@@ -2509,7 +2511,9 @@
       "url": "https://github.com/nirmitmangal/TRACEWRAITH",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-27T21:14:06Z",
       "pushedAt": "2026-11-27T21:29:20Z",
+      "updatedAt": "2026-11-27T21:30:08Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2528,7 +2532,9 @@
       "url": "https://github.com/nirmitmangal/FIELDGUARD",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-19T12:54:05Z",
       "pushedAt": "2026-11-19T14:37:06Z",
+      "updatedAt": "2026-11-27T17:52:48Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2546,7 +2552,9 @@
       "url": "https://github.com/nirmitmangal/paypal-intent",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-07T15:58:41Z",
       "pushedAt": "2026-11-11T21:37:05Z",
+      "updatedAt": "2026-11-11T22:37:10Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2566,7 +2574,9 @@
       "url": "https://github.com/nirmitmangal/first-repo",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-03-11T14:28:11Z",
       "pushedAt": "2026-03-11T14:28:55Z",
+      "updatedAt": "2026-03-11T14:29:14Z",
       "primaryLanguage": null,
       "topics": [],
       "languages": {}
@@ -2580,7 +2590,9 @@
       "url": "https://github.com/nirmitmangal/TRACEWRAITH",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-27T21:14:06Z",
       "pushedAt": "2026-11-27T21:29:20Z",
+      "updatedAt": "2026-11-27T21:30:08Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2599,7 +2611,9 @@
       "url": "https://github.com/nirmitmangal/FIELDGUARD",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-19T12:54:05Z",
       "pushedAt": "2026-11-19T14:37:06Z",
+      "updatedAt": "2026-11-27T17:52:48Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2617,7 +2631,9 @@
       "url": "https://github.com/nirmitmangal/paypal-intent",
       "stars": 0,
       "forks": 0,
+      "createdAt": "2026-11-07T15:58:41Z",
       "pushedAt": "2026-11-11T21:37:05Z",
+      "updatedAt": "2026-11-11T22:37:10Z",
       "primaryLanguage": {
         "name": "TypeScript",
         "color": "#3178C6"
@@ -2630,26 +2646,33 @@
         "CSS": 1506,
         "HTML": 1109
       }
-    },
-    {
-      "name": "nirmitmangal",
-      "description": "My GitHub profile",
-      "url": "https://github.com/nirmitmangal/nirmitmangal",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-18T09:50:50Z",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#F1E05A"
-      },
-      "topics": [],
-      "languages": {
-        "JavaScript": 56173,
-        "HTML": 4567
-      }
     }
   ],
   "recentActivity": [
+    {
+      "kind": "commit",
+      "repo": "ShipSignal",
+      "sha": "1dbb6e1",
+      "title": "docs(submission): record final Forge, YouTube, and Devpost URLs",
+      "date": "2026-12-21",
+      "url": "https://github.com/nirmitmangal/ShipSignal/commit/1dbb6e120e94f5ac1815633653dcd21ccc176dc4"
+    },
+    {
+      "kind": "commit",
+      "repo": "ShipSignal",
+      "sha": "77d0153",
+      "title": "docs(submission): add privacy policy and sync V3 video specs",
+      "date": "2026-12-21",
+      "url": "https://github.com/nirmitmangal/ShipSignal/commit/77d01537872fa5a8c11781185aa277ad263b6d22"
+    },
+    {
+      "kind": "commit",
+      "repo": "ShipSignal",
+      "sha": "3467493",
+      "title": "docs(submission): add pre-public GitHub security audit",
+      "date": "2026-12-18",
+      "url": "https://github.com/nirmitmangal/ShipSignal/commit/3467493936ce41ab6af8a93c87b891d7df89b999"
+    },
     {
       "kind": "commit",
       "repo": "TRACEWRAITH",
@@ -2657,31 +2680,6 @@
       "title": "fix(security): upgrade Next.js to patched 15.5.29",
       "date": "2026-11-27",
       "url": "https://github.com/nirmitmangal/TRACEWRAITH/commit/5fc3a9bd71936121f746871dcede1e24693f5ee6"
-    },
-    {
-      "kind": "commit",
-      "repo": "TRACEWRAITH",
-      "sha": "d3e092b",
-      "title": "feat(kiroween): launch TRACEWRAITH Haunted Protocol Lab with Titan One typography and workbench routing",
-      "date": "2026-11-27",
-      "url": "https://github.com/nirmitmangal/TRACEWRAITH/commit/d3e092bf15ae9bce992bea9726a6b930c50c3d6d"
-    },
-    {
-      "kind": "commit",
-      "repo": "TRACEWRAITH",
-      "sha": "aec8472",
-      "title": "feat(branding): introduce TRACEWRAITH identity and logo integration",
-      "date": "2026-11-27",
-      "url": "https://github.com/nirmitmangal/TRACEWRAITH/commit/aec84727097893d4b699e68d436a56e0b8904a90"
-    },
-    {
-      "kind": "commit",
-      "repo": "FIELDGUARD",
-      "sha": "93a246b",
-      "title": "feat: finalize FIELDGUARD hybrid AI hackathon submission",
-      "date": "2026-11-19",
-      "url": "https://github.com/nirmitmangal/FIELDGUARD/commit/93a246ba7b1c1c8e8fc5cbc92d61f9d8a03a7624"
     }
-  ],
-  "fetchedAt": "2026-12-18T10:43:44.078Z"
+  ]
 }

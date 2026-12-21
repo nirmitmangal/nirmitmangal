@@ -22,13 +22,12 @@ const LANGUAGE_COLORS = {
 };
 
 const GRAPHQL_QUERY = `
-query($login: String!) {
+query($login: String!, $after: String) {
   user(login: $login) {
     login
     name
     bio
     location
-    avatarUrl
     followers { totalCount }
     following { totalCount }
     pinnedItems(first: 6, types: REPOSITORY) {
@@ -39,7 +38,9 @@ query($login: String!) {
           url
           stargazerCount
           forkCount
+          createdAt
           pushedAt
+          updatedAt
           primaryLanguage { name color }
           repositoryTopics(first: 4) {
             nodes { topic { name } }
@@ -49,12 +50,17 @@ query($login: String!) {
     }
     repositories(
       first: 100
+      after: $after
       ownerAffiliations: OWNER
       isFork: false
       privacy: PUBLIC
       orderBy: { field: PUSHED_AT, direction: DESC }
     ) {
       totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         name
         description
@@ -62,7 +68,9 @@ query($login: String!) {
         stargazerCount
         forkCount
         isArchived
+        createdAt
         pushedAt
+        updatedAt
         primaryLanguage { name color }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
@@ -73,13 +81,6 @@ query($login: String!) {
         repositoryTopics(first: 4) {
           nodes { topic { name } }
         }
-        defaultBranchRef {
-          target {
-            ... on Commit {
-              history(first: 1) { totalCount }
-            }
-          }
-        }
       }
     }
     contributionsCollection {
@@ -87,13 +88,13 @@ query($login: String!) {
       totalPullRequestContributions
       totalIssueContributions
       totalRepositoryContributions
-      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks {
           contributionDays {
             contributionCount
             date
+            color
             weekday
           }
         }
@@ -103,13 +104,10 @@ query($login: String!) {
 }
 `;
 
-/**
- * Compute current and longest contribution streaks from a chronological list of days.
- */
 export function computeStreaks(days) {
   if (!Array.isArray(days) || days.length === 0) {
     return {
-      totalContributions: 0,
+      totalContributions: null,
       currentStreak: 0,
       longestStreak: 0,
       longestStreakStart: null,
@@ -142,7 +140,6 @@ export function computeStreaks(days) {
     }
   }
 
-  // Current streak: walk backwards from the latest day, allowing today to be 0 if yesterday > 0
   let currentStreak = 0;
   let idx = sorted.length - 1;
   if (idx >= 0 && Number(sorted[idx].contributionCount ?? 0) === 0) {
@@ -162,11 +159,8 @@ export function computeStreaks(days) {
   };
 }
 
-/**
- * Normalize language byte counts into percentages totaling 100% via largest-remainder method.
- */
 export function computeLanguagePercentages(byteMap, maxItems = 6) {
-  const entries = Object.entries(byteMap)
+  const entries = Object.entries(byteMap || {})
     .filter(([, bytes]) => bytes > 0)
     .sort((a, b) => b[1] - a[1]);
 
@@ -190,7 +184,7 @@ export function computeLanguagePercentages(byteMap, maxItems = 6) {
     };
   });
 
-  let remaining = 100 - exact.reduce((s, item) => s + item.floor, 0);
+  const remaining = 100 - exact.reduce((s, item) => s + item.floor, 0);
   const byRemainder = [...exact].sort((a, b) => b.remainder - a.remainder);
   for (let i = 0; i < remaining; i += 1) {
     byRemainder[i % byRemainder.length].floor += 1;
@@ -206,21 +200,17 @@ export function computeLanguagePercentages(byteMap, maxItems = 6) {
     }));
 }
 
-function parsePublicContributionsHtml(html) {
+export function parsePublicContributionsHtml(html) {
   const daysMap = new Map();
-  // Match contribution calendar cells: data-date="YYYY-MM-DD" ... data-level="0..4"
   const cellRegex = /<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"[^>]*>/g;
   let match;
   while ((match = cellRegex.exec(html)) !== null) {
     const [, date, levelStr] = match;
     const level = Number(levelStr);
-    // Approximate count from level if tooltip isn't matched; tooltips override below
     const fallbackCount = level === 0 ? 0 : level === 1 ? 1 : level === 2 ? 3 : level === 3 ? 6 : 10;
     daysMap.set(date, { date, level, contributionCount: fallbackCount });
   }
 
-  // Match tooltips like: >3 contributions on November 27.< or >No contributions on ...<
-  const tooltipRegex = /for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
   const idToDate = new Map();
   const idRegex = /id="([^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g;
   while ((match = idRegex.exec(html)) !== null) {
@@ -231,13 +221,13 @@ function parsePublicContributionsHtml(html) {
     idToDate.set(match[2], match[1]);
   }
 
+  const tooltipRegex = /for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
   while ((match = tooltipRegex.exec(html)) !== null) {
     const [, forId, text] = match;
     const date = idToDate.get(forId);
     if (!date || !daysMap.has(date)) continue;
     const numMatch = text.match(/(\d+)\s+contribution/i);
-    const count = numMatch ? Number(numMatch[1]) : 0;
-    daysMap.get(date).contributionCount = count;
+    daysMap.get(date).contributionCount = numMatch ? Number(numMatch[1]) : 0;
   }
 
   const totalMatch = html.match(/([0-9,]+)\s+contributions\s+in\s+the\s+last\s+year/i);
@@ -261,139 +251,148 @@ function parsePublicContributionsHtml(html) {
   return { weeks, sortedDays, totalFromHeading };
 }
 
-async function fetchViaGraphQL(login, token) {
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'nirmitmangal-profile-generator',
-    },
-    body: JSON.stringify({ query: GRAPHQL_QUERY, variables: { login } }),
-  });
-
+async function fetchJsonChecked(url, options = {}, fetchImpl = fetch) {
+  const res = await fetchImpl(url, options);
+  if (res.status === 403 || res.status === 429) {
+    const rem = res.headers?.get?.('x-ratelimit-remaining');
+    if (rem === '0' || res.status === 429) {
+      throw new Error(`GitHub API rate limit exceeded (${res.status})`);
+    }
+  }
   if (!res.ok) {
-    throw new Error(`GraphQL HTTP ${res.status}`);
+    throw new Error(`GitHub API HTTP ${res.status} for ${url}`);
   }
-  const json = await res.json();
-  if (json.errors?.length) {
-    throw new Error(`GraphQL error: ${json.errors[0].message}`);
-  }
-  return json.data.user;
+  return res.json();
 }
 
-async function fetchViaRestFallback(login) {
-  const headers = { 'User-Agent': 'nirmitmangal-profile-generator' };
-  const userRes = await fetch(`https://api.github.com/users/${login}`, { headers });
-  if (!userRes.ok) {
-    throw new Error(`GitHub REST user HTTP ${userRes.status}`);
+export async function fetchAllGraphQLRepos(login, token, fetchImpl = fetch) {
+  let after = null;
+  let hasNextPage = true;
+  let userMeta = null;
+  const allNodes = [];
+
+  while (hasNextPage) {
+    const json = await fetchJsonChecked(
+      'https://api.github.com/graphql',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'User-Agent': 'nirmitmangal-profile-generator',
+        },
+        body: JSON.stringify({ query: GRAPHQL_QUERY, variables: { login, after } }),
+      },
+      fetchImpl
+    );
+
+    if (json.errors?.length) {
+      throw new Error(`GraphQL error: ${json.errors[0].message}`);
+    }
+    const user = json.data?.user;
+    if (!user) {
+      throw new Error(`GraphQL user "${login}" not found`);
+    }
+    if (!userMeta) userMeta = user;
+    const repoConn = user.repositories || {};
+    allNodes.push(...(repoConn.nodes || []));
+    hasNextPage = Boolean(repoConn.pageInfo?.hasNextPage);
+    after = repoConn.pageInfo?.endCursor || null;
+    if (!after) hasNextPage = false;
   }
-  const user = await userRes.json();
 
-  const reposRes = await fetch(
-    `https://api.github.com/users/${login}/repos?per_page=100&sort=updated`,
-    { headers }
-  );
-  const reposRaw = reposRes.ok ? await reposRes.json() : [];
-  const ownRepos = Array.isArray(reposRaw) ? reposRaw.filter((r) => !r.fork) : [];
+  return { userMeta, repoNodes: allNodes };
+}
 
-  const langTotals = {};
-  const enrichedRepos = [];
-  for (const repo of ownRepos.slice(0, 15)) {
-    let repoLangs = {};
+export async function fetchAllRestRepos(login, headers, fetchImpl = fetch) {
+  const allRepos = [];
+  let page = 1;
+  while (true) {
+    const url = `https://api.github.com/users/${login}/repos?per_page=100&page=${page}&sort=updated`;
+    const batch = await fetchJsonChecked(url, { headers }, fetchImpl);
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    allRepos.push(...batch);
+    if (batch.length < 100) break;
+    page += 1;
+  }
+  return allRepos;
+}
+
+export async function fetchRepoActivity(login, repositories, headers, fetchImpl = fetch) {
+  const events = [];
+  const targets = repositories.filter((r) => r.name.toLowerCase() !== login.toLowerCase());
+
+  for (const repo of targets.slice(0, 12)) {
     try {
-      const lr = await fetch(repo.languages_url, { headers });
-      if (lr.ok) repoLangs = await lr.json();
+      const commits = await fetchJsonChecked(
+        `https://api.github.com/repos/${login}/${repo.name}/commits?per_page=3`,
+        { headers },
+        fetchImpl
+      );
+      for (const c of Array.isArray(commits) ? commits : []) {
+        const msg = (c.commit?.message || '').split('\n')[0].trim();
+        if (!msg || /^update readme/i.test(msg)) continue;
+        events.push({
+          kind: 'commit',
+          repo: repo.name,
+          sha: (c.sha || '').slice(0, 7),
+          title: msg,
+          date: (c.commit?.author?.date || '').slice(0, 10),
+          url: c.html_url || `${repo.url}/commit/${c.sha}`,
+        });
+      }
     } catch {
-      // Ignore individual language fetch failure
+      // Skip individual repo commit failure
     }
-    for (const [lang, bytes] of Object.entries(repoLangs)) {
-      langTotals[lang] = (langTotals[lang] || 0) + bytes;
+
+    try {
+      const prs = await fetchJsonChecked(
+        `https://api.github.com/repos/${login}/${repo.name}/pulls?state=closed&sort=updated&direction=desc&per_page=3`,
+        { headers },
+        fetchImpl
+      );
+      for (const pr of Array.isArray(prs) ? prs : []) {
+        if (!pr.merged_at) continue;
+        events.push({
+          kind: 'pr',
+          repo: repo.name,
+          sha: `#${pr.number}`,
+          title: pr.title,
+          date: pr.merged_at.slice(0, 10),
+          url: pr.html_url,
+        });
+      }
+    } catch {
+      // Skip individual PR fetch failure
     }
-    enrichedRepos.push({
-      name: repo.name,
-      description: repo.description,
-      url: repo.html_url,
-      stars: repo.stargazers_count || 0,
-      forks: repo.forks_count || 0,
-      pushedAt: repo.pushed_at,
-      primaryLanguage: repo.language
-        ? { name: repo.language, color: LANGUAGE_COLORS[repo.language] || '#8B8B8B' }
-        : null,
-      topics: Array.isArray(repo.topics) ? repo.topics.slice(0, 3) : [],
-      languages: repoLangs,
-    });
-  }
 
-  let prsCount = null;
-  let issuesCount = null;
-  try {
-    const prRes = await fetch(`https://api.github.com/search/issues?q=author:${login}+type:pr`, { headers });
-    if (prRes.ok) prsCount = (await prRes.json()).total_count ?? null;
-  } catch {
-    // Ignore
-  }
-  try {
-    const issRes = await fetch(`https://api.github.com/search/issues?q=author:${login}+type:issue`, { headers });
-    if (issRes.ok) issuesCount = (await issRes.json()).total_count ?? null;
-  } catch {
-    // Ignore
-  }
-
-  let weeks = [];
-  let sortedDays = [];
-  let totalFromHeading = null;
-  try {
-    const contribRes = await fetch(`https://github.com/users/${login}/contributions`, { headers });
-    if (contribRes.ok) {
-      const html = await contribRes.text();
-      const parsed = parsePublicContributionsHtml(html);
-      weeks = parsed.weeks;
-      sortedDays = parsed.sortedDays;
-      totalFromHeading = parsed.totalFromHeading;
+    try {
+      const releases = await fetchJsonChecked(
+        `https://api.github.com/repos/${login}/${repo.name}/releases?per_page=2`,
+        { headers },
+        fetchImpl
+      );
+      for (const rel of Array.isArray(releases) ? releases : []) {
+        if (rel.draft) continue;
+        events.push({
+          kind: 'release',
+          repo: repo.name,
+          sha: rel.tag_name || 'release',
+          title: rel.name || rel.tag_name || 'Release',
+          date: (rel.published_at || rel.created_at || '').slice(0, 10),
+          url: rel.html_url,
+        });
+      }
+    } catch {
+      // Skip individual release fetch failure
     }
-  } catch {
-    // Ignore
   }
 
-  const streaks = computeStreaks(sortedDays);
-  if (totalFromHeading !== null) {
-    streaks.totalContributions = totalFromHeading;
-  }
-
-  const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-
-  return {
-    mode: 'rest-unauthenticated',
-    isSample: sortedDays.length === 0 && ownRepos.length === 0,
-    statsPartial: prsCount === null || issuesCount === null,
-    user: {
-      login: user.login,
-      name: user.name,
-      bio: user.bio,
-      location: user.location,
-      followers: user.followers ?? 0,
-      following: user.following ?? 0,
-      publicRepos: user.public_repos ?? ownRepos.length,
-    },
-    stats: {
-      commits: totalFromHeading ?? streaks.totalContributions ?? 0,
-      pullRequests: prsCount ?? 0,
-      issues: issuesCount ?? 0,
-      stars: totalStars,
-      publicRepos: user.public_repos ?? ownRepos.length,
-    },
-    languages: computeLanguagePercentages(langTotals),
-    calendar: {
-      weeks,
-      ...streaks,
-    },
-    repositories: enrichedRepos,
-    pinnedNames: [],
-  };
+  events.sort((a, b) => b.date.localeCompare(a.date));
+  return events.slice(0, 4);
 }
 
-function selectFeaturedProjects(repositories, pinnedNames, configFeatured) {
+export function selectFeaturedProjects(repositories, pinnedNames, configFeatured) {
   const byName = new Map(repositories.map((r) => [r.name.toLowerCase(), r]));
   const selected = [];
   const seen = new Set();
@@ -404,176 +403,233 @@ function selectFeaturedProjects(repositories, pinnedNames, configFeatured) {
     selected.push(repo);
   };
 
-  for (const name of pinnedNames) {
+  for (const name of pinnedNames || []) {
     pushRepo(byName.get(name.toLowerCase()));
   }
   for (const name of configFeatured || []) {
     pushRepo(byName.get(name.toLowerCase()));
   }
   for (const repo of repositories) {
-    if (selected.length >= 4) break;
-    if (repo.name.toLowerCase() === 'first-repo') continue;
-    pushRepo(repo);
-  }
-  for (const repo of repositories) {
-    if (selected.length >= 4) break;
+    if (selected.length >= 3) break;
+    if (repo.name.toLowerCase() === 'first-repo' || repo.name.toLowerCase() === 'nirmitmangal') continue;
     pushRepo(repo);
   }
 
-  return selected.slice(0, 4);
+  return selected.slice(0, 3);
+}
+
+export async function collectGitHubData(login, configFeatured = [], token = null, fetchImpl = fetch) {
+  const headers = { 'User-Agent': 'nirmitmangal-profile-generator' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  if (token) {
+    const { userMeta, repoNodes } = await fetchAllGraphQLRepos(login, token, fetchImpl);
+    const repos = repoNodes.map((r) => {
+      const langMap = {};
+      for (const edge of r.languages?.edges || []) {
+        if (edge?.node?.name) langMap[edge.node.name] = edge.size;
+      }
+      return {
+        name: r.name,
+        description: r.description ?? null,
+        url: r.url,
+        stars: r.stargazerCount ?? null,
+        forks: r.forkCount ?? null,
+        createdAt: r.createdAt ?? null,
+        pushedAt: r.pushedAt ?? null,
+        updatedAt: r.updatedAt ?? null,
+        primaryLanguage: r.primaryLanguage ?? null,
+        topics: (r.repositoryTopics?.nodes || []).map((t) => t.topic.name).slice(0, 3),
+        languages: langMap,
+      };
+    });
+
+    const langTotals = {};
+    for (const r of repos) {
+      for (const [lang, bytes] of Object.entries(r.languages)) {
+        langTotals[lang] = (langTotals[lang] || 0) + bytes;
+      }
+    }
+
+    const cal = userMeta.contributionsCollection?.contributionCalendar;
+    const days = (cal?.weeks || []).flatMap((w) => w.contributionDays || []);
+    const streaks = computeStreaks(days);
+    if (typeof cal?.totalContributions === 'number') {
+      streaks.totalContributions = cal.totalContributions;
+    }
+
+    const starsKnown = repos.every((r) => typeof r.stars === 'number');
+    const totalStars = starsKnown ? repos.reduce((sum, r) => sum + r.stars, 0) : null;
+    const pinnedNames = (userMeta.pinnedItems?.nodes || []).map((n) => n.name).filter(Boolean);
+    const recentActivity = await fetchRepoActivity(login, repos, headers, fetchImpl);
+
+    return {
+      mode: 'graphql',
+      isSample: false,
+      user: {
+        login: userMeta.login,
+        name: userMeta.name ?? null,
+        bio: userMeta.bio ?? null,
+        location: userMeta.location ?? null,
+        followers: userMeta.followers?.totalCount ?? null,
+        following: userMeta.following?.totalCount ?? null,
+        publicRepos: userMeta.repositories?.totalCount ?? repos.length,
+      },
+      stats: {
+        commits: userMeta.contributionsCollection?.totalCommitContributions ?? null,
+        pullRequests: userMeta.contributionsCollection?.totalPullRequestContributions ?? null,
+        issues: userMeta.contributionsCollection?.totalIssueContributions ?? null,
+        stars: totalStars,
+        publicRepos: userMeta.repositories?.totalCount ?? repos.length,
+      },
+      languages: computeLanguagePercentages(langTotals),
+      calendar: {
+        available: days.length > 0,
+        weeks: cal?.weeks || [],
+        ...streaks,
+      },
+      repositories: repos,
+      pinnedNames,
+      featuredProjects: selectFeaturedProjects(repos, pinnedNames, configFeatured),
+      recentActivity,
+    };
+  }
+
+  // Unauthenticated REST + public contributions fallback
+  const user = await fetchJsonChecked(`https://api.github.com/users/${login}`, { headers }, fetchImpl);
+  const reposRaw = await fetchAllRestRepos(login, headers, fetchImpl);
+  const ownRepos = reposRaw.filter((r) => !r.fork);
+
+  const langTotals = {};
+  const enrichedRepos = [];
+  for (const repo of ownRepos) {
+    let repoLangs = {};
+    try {
+      repoLangs = await fetchJsonChecked(repo.languages_url, { headers }, fetchImpl);
+    } catch {
+      // Ignore individual language fetch failure
+    }
+    for (const [lang, bytes] of Object.entries(repoLangs)) {
+      langTotals[lang] = (langTotals[lang] || 0) + bytes;
+    }
+    enrichedRepos.push({
+      name: repo.name,
+      description: repo.description ?? null,
+      url: repo.html_url,
+      stars: typeof repo.stargazers_count === 'number' ? repo.stargazers_count : null,
+      forks: typeof repo.forks_count === 'number' ? repo.forks_count : null,
+      createdAt: repo.created_at ?? null,
+      pushedAt: repo.pushed_at ?? null,
+      updatedAt: repo.updated_at ?? null,
+      primaryLanguage: repo.language
+        ? { name: repo.language, color: LANGUAGE_COLORS[repo.language] || '#8B8B8B' }
+        : null,
+      topics: Array.isArray(repo.topics) ? repo.topics.slice(0, 3) : [],
+      languages: repoLangs,
+    });
+  }
+
+  let weeks = [];
+  let sortedDays = [];
+  let totalFromHeading = null;
+  try {
+    const contribRes = await fetchImpl(`https://github.com/users/${login}/contributions`, { headers });
+    if (contribRes.ok) {
+      const html = await contribRes.text();
+      const parsed = parsePublicContributionsHtml(html);
+      weeks = parsed.weeks;
+      sortedDays = parsed.sortedDays;
+      totalFromHeading = parsed.totalFromHeading;
+    }
+  } catch {
+    // Leave calendar unavailable on failure
+  }
+
+  const streaks = computeStreaks(sortedDays);
+  if (typeof totalFromHeading === 'number') {
+    streaks.totalContributions = totalFromHeading;
+  }
+
+  const starsKnown = enrichedRepos.every((r) => typeof r.stars === 'number');
+  const totalStars = starsKnown ? enrichedRepos.reduce((sum, r) => sum + r.stars, 0) : null;
+  const recentActivity = await fetchRepoActivity(login, enrichedRepos, headers, fetchImpl);
+
+  return {
+    mode: 'rest-unauthenticated',
+    isSample: false,
+    user: {
+      login: user.login,
+      name: user.name ?? null,
+      bio: user.bio ?? null,
+      location: user.location ?? null,
+      followers: typeof user.followers === 'number' ? user.followers : null,
+      following: typeof user.following === 'number' ? user.following : null,
+      publicRepos: typeof user.public_repos === 'number' ? user.public_repos : ownRepos.length,
+    },
+    stats: {
+      commits: typeof streaks.totalContributions === 'number' ? streaks.totalContributions : null,
+      pullRequests: null,
+      issues: null,
+      stars: totalStars,
+      publicRepos: typeof user.public_repos === 'number' ? user.public_repos : ownRepos.length,
+    },
+    languages: computeLanguagePercentages(langTotals),
+    calendar: {
+      available: sortedDays.length > 0,
+      weeks,
+      ...streaks,
+    },
+    repositories: enrichedRepos,
+    pinnedNames: [],
+    featuredProjects: selectFeaturedProjects(enrichedRepos, [], configFeatured),
+    recentActivity,
+  };
 }
 
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const login = config.username;
-  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+  const token = process.env.PROFILE_GH_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN || null;
 
   let data;
-  if (token) {
-    try {
-      const gqlUser = await fetchViaGraphQL(login, token);
-      const repos = gqlUser.repositories.nodes.map((r) => {
-        const langMap = {};
-        for (const edge of r.languages?.edges || []) {
-          langMap[edge.node.name] = edge.size;
-        }
-        return {
-          name: r.name,
-          description: r.description,
-          url: r.url,
-          stars: r.stargazerCount,
-          forks: r.forkCount,
-          pushedAt: r.pushedAt,
-          primaryLanguage: r.primaryLanguage,
-          topics: (r.repositoryTopics?.nodes || []).map((t) => t.topic.name).slice(0, 3),
-          languages: langMap,
+  try {
+    data = await collectGitHubData(login, config.featuredRepos, token);
+  } catch (err) {
+    if (token) {
+      console.warn(`GraphQL fetch failed (${err.message}); falling back to public REST API.`);
+      try {
+        data = await collectGitHubData(login, config.featuredRepos, null);
+      } catch (restErr) {
+        console.warn(`REST fetch failed (${restErr.message}); writing unavailable-data state.`);
+        data = {
+          mode: 'unavailable',
+          isSample: false,
+          user: { login, name: null, bio: null, location: null, followers: null, following: null, publicRepos: null },
+          stats: { commits: null, pullRequests: null, issues: null, stars: null, publicRepos: null },
+          languages: [],
+          calendar: { available: false, weeks: [], totalContributions: null, currentStreak: 0, longestStreak: 0, longestStreakStart: null, longestStreakEnd: null },
+          repositories: [],
+          pinnedNames: [],
+          featuredProjects: [],
+          recentActivity: [],
         };
-      });
-
-      const langTotals = {};
-      for (const r of repos) {
-        for (const [lang, bytes] of Object.entries(r.languages)) {
-          langTotals[lang] = (langTotals[lang] || 0) + bytes;
-        }
       }
-
-      const days = gqlUser.contributionsCollection.contributionCalendar.weeks.flatMap(
-        (w) => w.contributionDays
-      );
-      const streaks = computeStreaks(days);
-      streaks.totalContributions =
-        gqlUser.contributionsCollection.contributionCalendar.totalContributions;
-
-      const totalStars = repos.reduce((sum, r) => sum + r.stars, 0);
-      const pinnedNames = (gqlUser.pinnedItems?.nodes || []).map((n) => n.name).filter(Boolean);
-
+    } else {
+      console.warn(`REST fetch failed (${err.message}); writing unavailable-data state.`);
       data = {
-        mode: 'graphql',
+        mode: 'unavailable',
         isSample: false,
-        statsPartial: false,
-        user: {
-          login: gqlUser.login,
-          name: gqlUser.name,
-          bio: gqlUser.bio,
-          location: gqlUser.location,
-          followers: gqlUser.followers.totalCount,
-          following: gqlUser.following.totalCount,
-          publicRepos: gqlUser.repositories.totalCount,
-        },
-        stats: {
-          commits: gqlUser.contributionsCollection.totalCommitContributions,
-          pullRequests: gqlUser.contributionsCollection.totalPullRequestContributions,
-          issues: gqlUser.contributionsCollection.totalIssueContributions,
-          stars: totalStars,
-          publicRepos: gqlUser.repositories.totalCount,
-        },
-        languages: computeLanguagePercentages(langTotals),
-        calendar: {
-          weeks: gqlUser.contributionsCollection.contributionCalendar.weeks,
-          ...streaks,
-        },
-        repositories: repos,
-        pinnedNames,
-      };
-    } catch (err) {
-      console.warn(`GraphQL fetch failed (${err.message}); falling back to REST API.`);
-      data = await fetchViaRestFallback(login);
-    }
-  } else {
-    try {
-      data = await fetchViaRestFallback(login);
-    } catch (err) {
-      console.warn(`REST fetch failed (${err.message}); using safe sample placeholder.`);
-      data = {
-        mode: 'sample-fallback',
-        isSample: true,
-        statsPartial: true,
-        user: {
-          login,
-          name: config.fullName,
-          bio: config.role,
-          location: config.location,
-          followers: 0,
-          following: 0,
-          publicRepos: 0,
-        },
-        stats: { commits: 0, pullRequests: 0, issues: 0, stars: 0, publicRepos: 0 },
+        user: { login, name: null, bio: null, location: null, followers: null, following: null, publicRepos: null },
+        stats: { commits: null, pullRequests: null, issues: null, stars: null, publicRepos: null },
         languages: [],
-        calendar: {
-          weeks: [],
-          totalContributions: 0,
-          currentStreak: 0,
-          longestStreak: 0,
-          longestStreakStart: null,
-          longestStreakEnd: null,
-        },
+        calendar: { available: false, weeks: [], totalContributions: null, currentStreak: 0, longestStreak: 0, longestStreakStart: null, longestStreakEnd: null },
         repositories: [],
         pinnedNames: [],
+        featuredProjects: [],
+        recentActivity: [],
       };
     }
   }
-
-  data.featuredProjects = selectFeaturedProjects(
-    data.repositories,
-    data.pinnedNames,
-    config.featuredRepos
-  );
-
-  // Fetch up to 4 recent meaningful public commits from featured engineering repos
-  const headers = { 'User-Agent': 'nirmitmangal-profile-generator' };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const recentActivity = [];
-  for (const repo of data.repositories.slice(0, 5)) {
-    if (repo.name.toLowerCase() === login.toLowerCase() || repo.name.toLowerCase() === 'first-repo') {
-      continue;
-    }
-    try {
-      const cRes = await fetch(
-        `https://api.github.com/repos/${login}/${repo.name}/commits?per_page=3`,
-        { headers }
-      );
-      if (cRes.ok) {
-        const commits = await cRes.json();
-        for (const c of Array.isArray(commits) ? commits : []) {
-          const msg = (c.commit?.message || '').split('\n')[0].trim();
-          if (!msg || /^update readme/i.test(msg)) continue;
-          recentActivity.push({
-            kind: 'commit',
-            repo: repo.name,
-            sha: (c.sha || '').slice(0, 7),
-            title: msg,
-            date: (c.commit?.author?.date || '').slice(0, 10),
-            url: c.html_url || `${repo.url}/commit/${c.sha}`,
-          });
-        }
-      }
-    } catch {
-      // Ignore individual repo commit fetch failure
-    }
-  }
-  recentActivity.sort((a, b) => b.date.localeCompare(a.date));
-  data.recentActivity = recentActivity.slice(0, 4);
-  data.fetchedAt = new Date().toISOString();
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
