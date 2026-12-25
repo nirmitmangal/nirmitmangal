@@ -57,27 +57,27 @@
     
         
         <circle cx="46" cy="72" r="4.5" fill="#11161F" stroke="#34D399" stroke-width="2"/>
-        <text x="60" y="69" class="mono" font-size="9.5" font-weight="700" fill="#34D399">2026-12-22</text>
-        <text x="136" y="69" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">OrbitGrant</text>
-        <text x="60" y="84" class="sans" font-size="10" fill="#8B949E">A Stellar Testnet prototype for passkey-owned smart…</text>
+        <text x="60" y="69" class="mono" font-size="9.5" font-weight="700" fill="#34D399">2026-12-24</text>
+        <text x="136" y="69" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">vowrivet</text>
+        <text x="60" y="84" class="sans" font-size="10" fill="#8B949E">Transaction-bound authorization for browser agents.…</text>
       
         <path d="M 46 95 C 46 109, 66 99, 66 113" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
         <circle cx="66" cy="113" r="4.5" fill="#11161F" stroke="#38BDF8" stroke-width="2"/>
-        <text x="80" y="110" class="mono" font-size="9.5" font-weight="700" fill="#38BDF8">2026-12-21</text>
-        <text x="156" y="110" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">ShipSignal</text>
-        <text x="80" y="125" class="sans" font-size="10" fill="#8B949E">Engineering Risk Command Center for Jira</text>
+        <text x="80" y="110" class="mono" font-size="9.5" font-weight="700" fill="#38BDF8">2026-12-22</text>
+        <text x="156" y="110" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">OrbitGrant</text>
+        <text x="80" y="125" class="sans" font-size="10" fill="#8B949E">A Stellar Testnet prototype for passkey-owned smart…</text>
       
         
         <circle cx="46" cy="154" r="4.5" fill="#11161F" stroke="#34D399" stroke-width="2"/>
-        <text x="60" y="151" class="mono" font-size="9.5" font-weight="700" fill="#34D399">2026-11-27</text>
-        <text x="136" y="151" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">TRACEWRAITH</text>
-        <text x="60" y="166" class="sans" font-size="10" fill="#8B949E">MCP Protocol Forensics — Uncover What Lies Beneath</text>
+        <text x="60" y="151" class="mono" font-size="9.5" font-weight="700" fill="#34D399">2026-12-21</text>
+        <text x="136" y="151" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">ShipSignal</text>
+        <text x="60" y="166" class="sans" font-size="10" fill="#8B949E">Engineering Risk Command Center for Jira</text>
       
         <path d="M 46 177 C 46 191, 66 181, 66 195" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
         <circle cx="66" cy="195" r="4.5" fill="#11161F" stroke="#F59E0B" stroke-width="2"/>
-        <text x="80" y="192" class="mono" font-size="9.5" font-weight="700" fill="#F59E0B">2026-11-19</text>
-        <text x="156" y="192" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">FIELDGUARD</text>
-        <text x="80" y="207" class="sans" font-size="10" fill="#8B949E">Privacy-first wildlife observation protection…</text>
+        <text x="80" y="192" class="mono" font-size="9.5" font-weight="700" fill="#F59E0B">2026-11-27</text>
+        <text x="156" y="192" class="sans" font-size="11.5" font-weight="700" fill="#F0F6FC">TRACEWRAITH</text>
+        <text x="80" y="207" class="sans" font-size="10" fill="#8B949E">MCP Protocol Forensics — Uncover What Lies Beneath</text>
       
         
         <circle cx="46" cy="236" r="4.5" fill="#11161F" stroke="#38BDF8" stroke-width="2"/>

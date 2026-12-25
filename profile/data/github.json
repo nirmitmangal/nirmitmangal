@@ -4,41 +4,41 @@
   "user": {
     "login": "nirmitmangal",
     "name": "N.CODINg",
-    "bio": "",
+    "bio": "Building at the intersection of technology, innovation, and ideas. | LNMIIT",
     "location": null,
     "followers": 4,
     "following": 12,
-    "publicRepos": 7
+    "publicRepos": 8
   },
   "stats": {
-    "commits": 56,
+    "commits": 61,
     "pullRequests": 1,
     "issues": 0,
     "stars": 0,
-    "publicRepos": 7
+    "publicRepos": 8
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 2590165,
-      "percent": 88,
+      "bytes": 2781939,
+      "percent": 62,
       "color": "#3178C6"
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 1491305,
+      "percent": 33,
+      "color": "#F1E05A"
     },
     {
       "name": "Python",
       "bytes": 184143,
-      "percent": 6,
+      "percent": 4,
       "color": "#3572A5"
     },
     {
-      "name": "JavaScript",
-      "bytes": 151682,
-      "percent": 5,
-      "color": "#F1E05A"
-    },
-    {
       "name": "CSS",
-      "bytes": 32333,
+      "bytes": 47794,
       "percent": 1,
       "color": "#563D7C"
     }
@@ -2465,21 +2465,49 @@
             "weekday": 3
           },
           {
-            "contributionCount": 0,
+            "contributionCount": 6,
             "date": "2026-12-24",
-            "color": "#ebedf0",
+            "color": "#30a14e",
             "weekday": 4
+          },
+          {
+            "contributionCount": 0,
+            "date": "2026-12-25",
+            "color": "#ebedf0",
+            "weekday": 5
           }
         ]
       }
     ],
-    "totalContributions": 65,
-    "currentStreak": 3,
-    "longestStreak": 3,
+    "totalContributions": 71,
+    "currentStreak": 4,
+    "longestStreak": 4,
     "longestStreakStart": "2026-12-21",
-    "longestStreakEnd": "2026-12-23"
+    "longestStreakEnd": "2026-12-24"
   },
   "repositories": [
+    {
+      "name": "vowrivet",
+      "description": "Transaction-bound authorization for browser agents. Your terms. Set in stone.",
+      "url": "https://github.com/nirmitmangal/vowrivet",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-24T15:12:40Z",
+      "pushedAt": "2026-12-24T15:30:56Z",
+      "updatedAt": "2026-12-24T15:21:42Z",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "topics": [],
+      "languages": {
+        "JavaScript": 1339623,
+        "TypeScript": 191774,
+        "CSS": 15461,
+        "PowerShell": 7254,
+        "HTML": 2194
+      }
+    },
     {
       "name": "nirmitmangal",
       "description": "My GitHub profile",
@@ -2487,7 +2515,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-11-28T18:58:30Z",
-      "pushedAt": "2026-12-23T08:34:37Z",
+      "pushedAt": "2026-12-24T08:33:53Z",
       "updatedAt": "2026-12-18T09:50:33Z",
       "primaryLanguage": {
         "name": "JavaScript",
@@ -2712,6 +2740,22 @@
   "recentActivity": [
     {
       "kind": "commit",
+      "repo": "vowrivet",
+      "sha": "940295d",
+      "title": "Enhance DEVPOST.md with links and clarifications",
+      "date": "2026-12-24",
+      "url": "https://github.com/nirmitmangal/vowrivet/commit/940295d7ca4ec029092385483b872bd6141772ca"
+    },
+    {
+      "kind": "commit",
+      "repo": "vowrivet",
+      "sha": "084574d",
+      "title": "Add production workflow for scripted checks",
+      "date": "2026-12-24",
+      "url": "https://github.com/nirmitmangal/vowrivet/commit/084574deddd07fa224506caac381ae8dfd2a683b"
+    },
+    {
+      "kind": "commit",
       "repo": "OrbitGrant",
       "sha": "ecf5f57",
       "title": "Initial release: OrbitGrant",
@@ -2725,22 +2769,6 @@
       "title": "docs(submission): record final Forge, YouTube, and Devpost URLs",
       "date": "2026-12-21",
       "url": "https://github.com/nirmitmangal/ShipSignal/commit/1dbb6e120e94f5ac1815633653dcd21ccc176dc4"
-    },
-    {
-      "kind": "commit",
-      "repo": "ShipSignal",
-      "sha": "77d0153",
-      "title": "docs(submission): add privacy policy and sync V3 video specs",
-      "date": "2026-12-21",
-      "url": "https://github.com/nirmitmangal/ShipSignal/commit/77d01537872fa5a8c11781185aa277ad263b6d22"
-    },
-    {
-      "kind": "commit",
-      "repo": "ShipSignal",
-      "sha": "3467493",
-      "title": "docs(submission): add pre-public GitHub security audit",
-      "date": "2026-12-18",
-      "url": "https://github.com/nirmitmangal/ShipSignal/commit/3467493936ce41ab6af8a93c87b891d7df89b999"
     }
   ]
 }
