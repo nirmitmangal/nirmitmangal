@@ -7,38 +7,38 @@
     "bio": "Building at the intersection of technology, innovation, and ideas. | LNMIIT",
     "location": null,
     "followers": 4,
-    "following": 12,
-    "publicRepos": 8
+    "following": 13,
+    "publicRepos": 9
   },
   "stats": {
-    "commits": 61,
+    "commits": 69,
     "pullRequests": 1,
     "issues": 0,
     "stars": 0,
-    "publicRepos": 8
+    "publicRepos": 9
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 2781939,
+      "bytes": 2890437,
       "percent": 62,
       "color": "#3178C6"
     },
     {
       "name": "JavaScript",
-      "bytes": 1491305,
-      "percent": 33,
+      "bytes": 1486347,
+      "percent": 32,
       "color": "#F1E05A"
     },
     {
       "name": "Python",
-      "bytes": 184143,
-      "percent": 4,
+      "bytes": 218273,
+      "percent": 5,
       "color": "#3572A5"
     },
     {
       "name": "CSS",
-      "bytes": 47794,
+      "bytes": 55607,
       "percent": 1,
       "color": "#563D7C"
     }
@@ -2471,21 +2471,53 @@
             "weekday": 4
           },
           {
-            "contributionCount": 0,
+            "contributionCount": 1,
             "date": "2026-12-25",
-            "color": "#ebedf0",
+            "color": "#9be9a8",
             "weekday": 5
+          },
+          {
+            "contributionCount": 8,
+            "date": "2026-12-26",
+            "color": "#216e39",
+            "weekday": 6
           }
         ]
       }
     ],
-    "totalContributions": 71,
-    "currentStreak": 4,
-    "longestStreak": 4,
+    "totalContributions": 80,
+    "currentStreak": 6,
+    "longestStreak": 6,
     "longestStreakStart": "2026-12-21",
-    "longestStreakEnd": "2026-12-24"
+    "longestStreakEnd": "2026-12-26"
   },
   "repositories": [
+    {
+      "name": "tactrune",
+      "description": "Competitive Draft Intelligence - Fearless Draft allocation verifier & Hall conflict certificate engine",
+      "url": "https://github.com/nirmitmangal/tactrune",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-25T20:17:10Z",
+      "pushedAt": "2026-12-25T20:17:36Z",
+      "updatedAt": "2026-12-25T20:17:46Z",
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "topics": [
+        "bipartite-matching",
+        "cloud9",
+        "esports-analytics"
+      ],
+      "languages": {
+        "TypeScript": 102794,
+        "Python": 34130,
+        "JavaScript": 9355,
+        "CSS": 7186,
+        "HTML": 1144
+      }
+    },
     {
       "name": "vowrivet",
       "description": "Transaction-bound authorization for browser agents. Your terms. Set in stone.",
@@ -2493,7 +2525,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-12-24T15:12:40Z",
-      "pushedAt": "2026-12-24T15:30:56Z",
+      "pushedAt": "2026-12-25T13:41:43Z",
       "updatedAt": "2026-12-24T15:21:42Z",
       "primaryLanguage": {
         "name": "JavaScript",
@@ -2501,9 +2533,9 @@
       },
       "topics": [],
       "languages": {
-        "JavaScript": 1339623,
-        "TypeScript": 191774,
-        "CSS": 15461,
+        "JavaScript": 1325310,
+        "TypeScript": 197478,
+        "CSS": 16088,
         "PowerShell": 7254,
         "HTML": 2194
       }
@@ -2515,7 +2547,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-11-28T18:58:30Z",
-      "pushedAt": "2026-12-24T08:33:53Z",
+      "pushedAt": "2026-12-25T08:49:11Z",
       "updatedAt": "2026-12-18T09:50:33Z",
       "primaryLanguage": {
         "name": "JavaScript",
@@ -2740,35 +2772,35 @@
   "recentActivity": [
     {
       "kind": "commit",
-      "repo": "vowrivet",
-      "sha": "940295d",
-      "title": "Enhance DEVPOST.md with links and clarifications",
-      "date": "2026-12-24",
-      "url": "https://github.com/nirmitmangal/vowrivet/commit/940295d7ca4ec029092385483b872bd6141772ca"
+      "repo": "tactrune",
+      "sha": "364105f",
+      "title": "chore(release): ignore .vercel and allow external baseURL in Playwright",
+      "date": "2026-12-25",
+      "url": "https://github.com/nirmitmangal/tactrune/commit/364105f948a318a3bbf54d95a6e90922e7a7442d"
+    },
+    {
+      "kind": "commit",
+      "repo": "tactrune",
+      "sha": "f41c297",
+      "title": "feat(stage4b): add reproducible historical replay, Devpost draft, and release README",
+      "date": "2026-12-25",
+      "url": "https://github.com/nirmitmangal/tactrune/commit/f41c297745f37fe1b43945504de136c72eb3db55"
+    },
+    {
+      "kind": "commit",
+      "repo": "tactrune",
+      "sha": "bc1b86c",
+      "title": "feat(stage4a): complete compliance, historical replay, raster OG, and release prep",
+      "date": "2026-12-25",
+      "url": "https://github.com/nirmitmangal/tactrune/commit/bc1b86c3cd76bf87b51446e2a95119756c7a6f5b"
     },
     {
       "kind": "commit",
       "repo": "vowrivet",
-      "sha": "084574d",
-      "title": "Add production workflow for scripted checks",
-      "date": "2026-12-24",
-      "url": "https://github.com/nirmitmangal/vowrivet/commit/084574deddd07fa224506caac381ae8dfd2a683b"
-    },
-    {
-      "kind": "commit",
-      "repo": "OrbitGrant",
-      "sha": "ecf5f57",
-      "title": "Initial release: OrbitGrant",
-      "date": "2026-12-22",
-      "url": "https://github.com/nirmitmangal/OrbitGrant/commit/ecf5f5775c6825a7ba5e8f1cf3d71e740c7fea26"
-    },
-    {
-      "kind": "commit",
-      "repo": "ShipSignal",
-      "sha": "1dbb6e1",
-      "title": "docs(submission): record final Forge, YouTube, and Devpost URLs",
-      "date": "2026-12-21",
-      "url": "https://github.com/nirmitmangal/ShipSignal/commit/1dbb6e120e94f5ac1815633653dcd21ccc176dc4"
+      "sha": "632ddf9",
+      "title": "chore: ignore local Vercel credentials",
+      "date": "2026-12-25",
+      "url": "https://github.com/nirmitmangal/vowrivet/commit/632ddf9e5bbfa459238431211664ab25fc326390"
     }
   ]
 }

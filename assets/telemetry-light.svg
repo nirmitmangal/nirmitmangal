@@ -57,27 +57,27 @@
     
         
         <circle cx="46" cy="72" r="4.5" fill="#F6F8FA" stroke="#059669" stroke-width="2"/>
-        <text x="60" y="69" class="mono" font-size="9.5" font-weight="700" fill="#059669">2026-12-24</text>
-        <text x="136" y="69" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">vowrivet</text>
-        <text x="60" y="84" class="sans" font-size="10" fill="#656D76">Transaction-bound authorization for browser agents.…</text>
+        <text x="60" y="69" class="mono" font-size="9.5" font-weight="700" fill="#059669">2026-12-25</text>
+        <text x="136" y="69" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">tactrune</text>
+        <text x="60" y="84" class="sans" font-size="10" fill="#656D76">Competitive Draft Intelligence - Fearless Draft…</text>
       
         <path d="M 46 95 C 46 109, 66 99, 66 113" fill="none" stroke="#0284C7" stroke-width="1.5"/>
         <circle cx="66" cy="113" r="4.5" fill="#F6F8FA" stroke="#0284C7" stroke-width="2"/>
-        <text x="80" y="110" class="mono" font-size="9.5" font-weight="700" fill="#0284C7">2026-12-22</text>
-        <text x="156" y="110" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">OrbitGrant</text>
-        <text x="80" y="125" class="sans" font-size="10" fill="#656D76">A Stellar Testnet prototype for passkey-owned smart…</text>
+        <text x="80" y="110" class="mono" font-size="9.5" font-weight="700" fill="#0284C7">2026-12-25</text>
+        <text x="156" y="110" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">vowrivet</text>
+        <text x="80" y="125" class="sans" font-size="10" fill="#656D76">Transaction-bound authorization for browser agents.…</text>
       
         
         <circle cx="46" cy="154" r="4.5" fill="#F6F8FA" stroke="#059669" stroke-width="2"/>
-        <text x="60" y="151" class="mono" font-size="9.5" font-weight="700" fill="#059669">2026-12-21</text>
-        <text x="136" y="151" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">ShipSignal</text>
-        <text x="60" y="166" class="sans" font-size="10" fill="#656D76">Engineering Risk Command Center for Jira</text>
+        <text x="60" y="151" class="mono" font-size="9.5" font-weight="700" fill="#059669">2026-12-22</text>
+        <text x="136" y="151" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">OrbitGrant</text>
+        <text x="60" y="166" class="sans" font-size="10" fill="#656D76">A Stellar Testnet prototype for passkey-owned smart…</text>
       
         <path d="M 46 177 C 46 191, 66 181, 66 195" fill="none" stroke="#D97706" stroke-width="1.5"/>
         <circle cx="66" cy="195" r="4.5" fill="#F6F8FA" stroke="#D97706" stroke-width="2"/>
-        <text x="80" y="192" class="mono" font-size="9.5" font-weight="700" fill="#D97706">2026-11-27</text>
-        <text x="156" y="192" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">TRACEWRAITH</text>
-        <text x="80" y="207" class="sans" font-size="10" fill="#656D76">MCP Protocol Forensics — Uncover What Lies Beneath</text>
+        <text x="80" y="192" class="mono" font-size="9.5" font-weight="700" fill="#D97706">2026-12-21</text>
+        <text x="156" y="192" class="sans" font-size="11.5" font-weight="700" fill="#1F2328">ShipSignal</text>
+        <text x="80" y="207" class="sans" font-size="10" fill="#656D76">Engineering Risk Command Center for Jira</text>
       
         
         <circle cx="46" cy="236" r="4.5" fill="#F6F8FA" stroke="#0284C7" stroke-width="2"/>
