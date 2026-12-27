@@ -54,25 +54,25 @@
     <line x1="28" y1="46" x2="872" y2="46" stroke="#263244" stroke-width="1"/>
     
         <circle cx="38" cy="72" r="3.5" fill="#34D399"/>
-        <text x="52" y="76" class="mono" font-size="10" fill="#38BDF8">364105f</text>
+        <text x="52" y="76" class="mono" font-size="10" fill="#38BDF8">9c11216</text>
         <rect x="110" y="64" width="68" height="17" rx="4" fill="#161D29" stroke="#263244"/>
         <text x="144" y="76" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">tactrune</text>
-        <text x="186" y="76" class="sans" font-size="11.5" fill="#8B949E">chore(release): ignore .vercel and allow external baseURL in Playwr…</text>
-        <text x="872" y="76" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-25</text>
+        <text x="186" y="76" class="sans" font-size="11.5" fill="#8B949E">test(stage4e): harden Playwright timeout and hydration wait for liv…</text>
+        <text x="872" y="76" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-26</text>
       
         <circle cx="38" cy="104" r="3.5" fill="#38BDF8"/>
-        <text x="52" y="108" class="mono" font-size="10" fill="#38BDF8">f41c297</text>
+        <text x="52" y="108" class="mono" font-size="10" fill="#38BDF8">9f4e2bb</text>
         <rect x="110" y="96" width="68" height="17" rx="4" fill="#161D29" stroke="#263244"/>
         <text x="144" y="108" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">tactrune</text>
-        <text x="186" y="108" class="sans" font-size="11.5" fill="#8B949E">feat(stage4b): add reproducible historical replay, Devpost draft, a…</text>
-        <text x="872" y="108" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-25</text>
+        <text x="186" y="108" class="sans" font-size="11.5" fill="#8B949E">docs(stage4e): update README, benchmarks, dual replay splits, and J…</text>
+        <text x="872" y="108" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-26</text>
       
         <circle cx="38" cy="136" r="3.5" fill="#38BDF8"/>
-        <text x="52" y="140" class="mono" font-size="10" fill="#38BDF8">bc1b86c</text>
+        <text x="52" y="140" class="mono" font-size="10" fill="#38BDF8">545bc86</text>
         <rect x="110" y="128" width="68" height="17" rx="4" fill="#161D29" stroke="#263244"/>
         <text x="144" y="140" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F0F6FC">tactrune</text>
-        <text x="186" y="140" class="sans" font-size="11.5" fill="#8B949E">feat(stage4a): complete compliance, historical replay, raster OG, a…</text>
-        <text x="872" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-25</text>
+        <text x="186" y="140" class="sans" font-size="11.5" fill="#8B949E">fix(stage4d): eliminate stale stress-batch race, add Hall-pruned re…</text>
+        <text x="872" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#485569">2026-12-26</text>
       
         <circle cx="38" cy="168" r="3.5" fill="#38BDF8"/>
         <text x="52" y="172" class="mono" font-size="10" fill="#38BDF8">632ddf9</text>
