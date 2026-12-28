@@ -11,7 +11,7 @@
     "publicRepos": 9
   },
   "stats": {
-    "commits": 75,
+    "commits": 90,
     "pullRequests": 1,
     "issues": 0,
     "stars": 0,
@@ -20,7 +20,7 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 2960014,
+      "bytes": 2964365,
       "percent": 62,
       "color": "#3178C6"
     },
@@ -529,7 +529,7 @@
           {
             "contributionCount": 4,
             "date": "2026-03-11",
-            "color": "#40c463",
+            "color": "#30a14e",
             "weekday": 3
           },
           {
@@ -2111,7 +2111,7 @@
           {
             "contributionCount": 2,
             "date": "2026-11-07",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 6
           }
         ]
@@ -2191,7 +2191,7 @@
           {
             "contributionCount": 3,
             "date": "2026-11-19",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 4
           },
           {
@@ -2219,13 +2219,13 @@
           {
             "contributionCount": 3,
             "date": "2026-11-23",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 1
           },
           {
             "contributionCount": 5,
             "date": "2026-11-24",
-            "color": "#40c463",
+            "color": "#216e39",
             "weekday": 2
           },
           {
@@ -2243,13 +2243,13 @@
           {
             "contributionCount": 4,
             "date": "2026-11-27",
-            "color": "#40c463",
+            "color": "#30a14e",
             "weekday": 5
           },
           {
             "contributionCount": 3,
             "date": "2026-11-28",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 6
           }
         ]
@@ -2259,7 +2259,7 @@
           {
             "contributionCount": 6,
             "date": "2026-11-29",
-            "color": "#40c463",
+            "color": "#216e39",
             "weekday": 0
           },
           {
@@ -2351,13 +2351,13 @@
           {
             "contributionCount": 6,
             "date": "2026-12-13",
-            "color": "#40c463",
+            "color": "#216e39",
             "weekday": 0
           },
           {
             "contributionCount": 5,
             "date": "2026-12-14",
-            "color": "#40c463",
+            "color": "#216e39",
             "weekday": 1
           },
           {
@@ -2369,7 +2369,7 @@
           {
             "contributionCount": 3,
             "date": "2026-12-16",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 3
           },
           {
@@ -2381,13 +2381,13 @@
           {
             "contributionCount": 9,
             "date": "2026-12-18",
-            "color": "#30a14e",
+            "color": "#216e39",
             "weekday": 5
           },
           {
             "contributionCount": 2,
             "date": "2026-12-19",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 6
           }
         ]
@@ -2403,25 +2403,25 @@
           {
             "contributionCount": 4,
             "date": "2026-12-21",
-            "color": "#40c463",
+            "color": "#30a14e",
             "weekday": 1
           },
           {
             "contributionCount": 2,
             "date": "2026-12-22",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 2
           },
           {
             "contributionCount": 3,
             "date": "2026-12-23",
-            "color": "#9be9a8",
+            "color": "#40c463",
             "weekday": 3
           },
           {
             "contributionCount": 6,
             "date": "2026-12-24",
-            "color": "#40c463",
+            "color": "#216e39",
             "weekday": 4
           },
           {
@@ -2431,7 +2431,7 @@
             "weekday": 5
           },
           {
-            "contributionCount": 14,
+            "contributionCount": 29,
             "date": "2026-12-26",
             "color": "#216e39",
             "weekday": 6
@@ -2445,12 +2445,18 @@
             "date": "2026-12-27",
             "color": "#ebedf0",
             "weekday": 0
+          },
+          {
+            "contributionCount": 0,
+            "date": "2026-12-28",
+            "color": "#ebedf0",
+            "weekday": 1
           }
         ]
       }
     ],
-    "totalContributions": 86,
-    "currentStreak": 6,
+    "totalContributions": 101,
+    "currentStreak": 0,
     "longestStreak": 6,
     "longestStreakStart": "2026-12-21",
     "longestStreakEnd": "2026-12-26"
@@ -2463,7 +2469,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-12-25T20:17:10Z",
-      "pushedAt": "2026-12-26T10:03:12Z",
+      "pushedAt": "2026-12-27T19:05:33Z",
       "updatedAt": "2026-12-25T20:17:46Z",
       "primaryLanguage": {
         "name": "TypeScript",
@@ -2475,7 +2481,7 @@
         "esports-analytics"
       ],
       "languages": {
-        "TypeScript": 172371,
+        "TypeScript": 176722,
         "Python": 34130,
         "CSS": 16486,
         "JavaScript": 9400,
@@ -2489,7 +2495,7 @@
       "stars": 0,
       "forks": 0,
       "createdAt": "2026-11-28T18:58:30Z",
-      "pushedAt": "2026-12-26T08:26:38Z",
+      "pushedAt": "2026-12-27T08:31:58Z",
       "updatedAt": "2026-12-18T09:50:33Z",
       "primaryLanguage": {
         "name": "JavaScript",
@@ -2737,26 +2743,26 @@
     {
       "kind": "commit",
       "repo": "tactrune",
-      "sha": "9c11216",
+      "sha": "ff016d2",
+      "title": "chore(stage5d): sanitize GRID stats, enforce provenance guards, and lock submission",
+      "date": "2026-12-26",
+      "url": "https://github.com/nirmitmangal/tactrune/commit/ff016d26c82cac5566585bbf31345642b457b038"
+    },
+    {
+      "kind": "commit",
+      "repo": "tactrune",
+      "sha": "7d987d2",
       "title": "test(stage4e): harden Playwright timeout and hydration wait for live URL",
       "date": "2026-12-26",
-      "url": "https://github.com/nirmitmangal/tactrune/commit/9c11216f1def7e2f4e13eafa3751a0648ccbac35"
+      "url": "https://github.com/nirmitmangal/tactrune/commit/7d987d24dbe3918dfc18b79fa115668a67808d94"
     },
     {
       "kind": "commit",
       "repo": "tactrune",
-      "sha": "9f4e2bb",
+      "sha": "0d6943d",
       "title": "docs(stage4e): update README, benchmarks, dual replay splits, and JetBrains evidence",
       "date": "2026-12-26",
-      "url": "https://github.com/nirmitmangal/tactrune/commit/9f4e2bb08f0771a6d712d0f92d1b0c0d5efb6e52"
-    },
-    {
-      "kind": "commit",
-      "repo": "tactrune",
-      "sha": "545bc86",
-      "title": "fix(stage4d): eliminate stale stress-batch race, add Hall-pruned recovery, and verify monotonicity",
-      "date": "2026-12-26",
-      "url": "https://github.com/nirmitmangal/tactrune/commit/545bc86e0ddc182a368612468ab06eb803851228"
+      "url": "https://github.com/nirmitmangal/tactrune/commit/0d6943def90639e4f75609e579a5a54e50409ab8"
     },
     {
       "kind": "commit",
