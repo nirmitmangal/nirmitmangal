@@ -125,7 +125,7 @@ function commit(row,small){
 const files=new Set();
 const picture=(name,alt)=>{
   files.add(name);
-  return `<picture><source media="(max-width: 720px)" srcset="assets/signal/${name}-mobile.svg"><img src="assets/signal/${name}.svg" width="100%" alt="${esc(alt)}"></picture>`;
+  return `<picture><source media="(max-width: 720px)" srcset="assets/signal/${name}-mobile.svg"><img align="top" src="assets/signal/${name}.svg" width="100%" alt="${esc(alt)}"></picture>`;
 };
 async function generate(name,label,fn){
   for(const small of [false,true]){
@@ -137,7 +137,7 @@ async function generate(name,label,fn){
 }
 const link=(url,body)=>`<a href="${esc(url)}">${body}</a>`;
 const nav=[{label:'Profile',url:home},...config.socials].map(({label,url},i)=>
-  link(url,`<img src="assets/signal/${label.toLowerCase()}.svg" alt="${label}" width="${[55,15,16,13][i]}%">`)).join('');
+  link(url,`<img align="top" src="assets/signal/${label.toLowerCase()}.svg" alt="${label}" width="${[55,15,16,14][i]}%">`)).join('');
 const lines=['<div align="center">',nav,picture('intro','Nirmit Mangal · B.Tech Communication and Computer Engineering, LNMIIT Jaipur. I build tools to debug MCP servers, spot release blockers and limit what AI agents can spend.')];
 const captions = {
   TRACEWRAITH: 'Replay MCP failures to find the first error.',
