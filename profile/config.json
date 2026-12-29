@@ -3,42 +3,10 @@
   "shortName": "NIRMIT",
   "fullName": "Nirmit Mangal",
   "handle": "N.CODINg",
-  "role": "B.Tech CSE @ LNMIIT · Software, AI & Systems Builder",
+  "role": "B.Tech Communication and Computer Engineering · LNMIIT Jaipur",
   "location": "LNMIIT · Jaipur, India",
   "avatarPath": "profile/avatar.jpg",
   "initials": "NM",
-  "about": [
-    {
-      "hash": "5fc3a9b",
-      "head": true,
-      "message": "shipped TRACEWRAITH — MCP Protocol Forensics workbench",
-      "date": "Nov 2026"
-    },
-    {
-      "hash": "93a246b",
-      "head": false,
-      "message": "built FIELDGUARD — privacy-first wildlife AI with Firebase",
-      "date": "Nov 2026"
-    },
-    {
-      "hash": "56a9d99",
-      "head": false,
-      "message": "shipped paypal-intent — intention-driven commerce agent",
-      "date": "Nov 2026"
-    },
-    {
-      "hash": "60ae7d6",
-      "head": false,
-      "message": "building DSA, AI & full-stack engineering projects",
-      "date": "2026"
-    },
-    {
-      "hash": "b25089d",
-      "head": false,
-      "message": "init: B.Tech Computer Science @ LNMIIT",
-      "date": "2026"
-    }
-  ],
   "stack": [
     { "name": "TypeScript", "slug": "typescript" },
     { "name": "JavaScript", "slug": "javascript" },
@@ -57,12 +25,7 @@
     { "name": "Git", "slug": "git" },
     { "name": "GitHub Actions", "slug": "githubactions" }
   ],
-  "featuredRepos": [
-    "TRACEWRAITH",
-    "FIELDGUARD",
-    "paypal-intent",
-    "ShipSignal"
-  ],
+  "featuredRepos": ["TRACEWRAITH", "ShipSignal", "vowrivet"],
   "socials": [
     {
       "label": "GitHub",

@@ -1,119 +1,15 @@
 <div align="center">
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-    <img src="assets/hero-light.svg" alt="Nirmit Mangal — Software, AI & Systems Builder" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
-    <img src="assets/stack-light.svg" alt="Four-Layer Engineering Stack" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
-    <img src="assets/telemetry-light.svg" alt="Engineering Telemetry — Timeline and Qualitative Radar" width="100%" />
-  </picture>
-</p>
-
-### Featured Builds
-
-<p align="center">
-  <a href="https://github.com/nirmitmangal/TRACEWRAITH">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/tracewraith-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/tracewraith-light.svg" />
-      <img src="assets/tracewraith-light.svg" alt="TRACEWRAITH — MCP Protocol Forensics Workbench" width="49%" />
-    </picture>
-  </a>
-  <a href="https://github.com/nirmitmangal/FIELDGUARD">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/fieldguard-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/fieldguard-light.svg" />
-      <img src="assets/fieldguard-light.svg" alt="FIELDGUARD — Privacy-First Wildlife Observation Platform" width="49%" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/nirmitmangal/paypal-intent">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/paypal-intent-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/paypal-intent-light.svg" />
-      <img src="assets/paypal-intent-light.svg" alt="PayPal Intent — Intention-Driven Commerce Agent" width="49%" />
-    </picture>
-  </a>
-  <a href="https://github.com/nirmitmangal/ShipSignal">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/shipsignal-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/shipsignal-light.svg" />
-      <img src="assets/shipsignal-light.svg" alt="ShipSignal — Engineering Risk Command Center for Jira" width="49%" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg" />
-    <img src="assets/contributions-light.svg" alt="GitHub Contribution Activity" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg" />
-    <img src="assets/metrics-light.svg" alt="GitHub Profile Metrics and Language Distribution" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
-    <img src="assets/activity-light.svg" alt="Recent Engineering Activity" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/nirmitmangal">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/social-github-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/social-github-light.svg" />
-      <img src="assets/social-github-light.svg" alt="GitHub" width="32%" />
-    </picture>
-  </a>
-  <a href="https://www.linkedin.com/in/nirmit-mangal-tech">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/social-linkedin-light.svg" />
-      <img src="assets/social-linkedin-light.svg" alt="LinkedIn" width="32%" />
-    </picture>
-  </a>
-  <a href="mailto:nirmitmangal7@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/social-email-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/social-email-light.svg" />
-      <img src="assets/social-email-light.svg" alt="Email" width="32%" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
-    <img src="assets/footer-light.svg" alt="Blueprint Footer" width="100%" />
-  </picture>
-</p>
-
+<a href="https://github.com/nirmitmangal"><img src="assets/signal/profile.svg" alt="Profile" width="55%"></a><a href="https://github.com/nirmitmangal"><img src="assets/signal/github.svg" alt="GitHub" width="15%"></a><a href="https://www.linkedin.com/in/nirmit-mangal-tech"><img src="assets/signal/linkedin.svg" alt="LinkedIn" width="16%"></a><a href="mailto:nirmitmangal7@gmail.com"><img src="assets/signal/email.svg" alt="Email" width="13%"></a>
+<picture><source media="(max-width: 720px)" srcset="assets/signal/intro-mobile.svg"><img src="assets/signal/intro.svg" width="100%" alt="Nirmit Mangal · B.Tech Communication and Computer Engineering, LNMIIT Jaipur. I build tools to debug MCP servers, spot release blockers and limit what AI agents can spend."></picture>
+<a href="https://github.com/nirmitmangal/TRACEWRAITH"><picture><source media="(max-width: 720px)" srcset="assets/signal/tracewraith-mobile.svg"><img src="assets/signal/tracewraith.svg" width="100%" alt="TRACEWRAITH — Replay MCP failures to find the first error."></picture></a>
+<a href="https://github.com/nirmitmangal/ShipSignal"><picture><source media="(max-width: 720px)" srcset="assets/signal/shipsignal-mobile.svg"><img src="assets/signal/shipsignal.svg" width="100%" alt="ShipSignal — Follow Jira release dependencies and simulate delays."></picture></a>
+<a href="https://github.com/nirmitmangal/vowrivet"><picture><source media="(max-width: 720px)" srcset="assets/signal/vowrivet-mobile.svg"><img src="assets/signal/vowrivet.svg" width="100%" alt="vowrivet — Stop browser agents from exceeding approved prices."></picture></a>
+<picture><source media="(max-width: 720px)" srcset="assets/signal/stack-mobile.svg"><img src="assets/signal/stack.svg" width="100%" alt="Engineering stack and project focus. C/C++, Python, TypeScript, JavaScript, MCP, Firebase AI, Zod, React, Next.js, Tailwind, GSAP, Node.js, Express and GitHub Actions."></picture>
+<picture><source media="(max-width: 720px)" srcset="assets/signal/activity-mobile.svg"><img src="assets/signal/activity.svg" width="100%" alt="Repository timeline and activity through 2026-12-29. 99 contributions. Current streak 0, longest 4 days."></picture>
+<a href="https://github.com/nirmitmangal/tactrune/commit/ff016d26c82cac5566585bbf31345642b457b038"><picture><source media="(max-width: 720px)" srcset="assets/signal/commit-0-mobile.svg"><img src="assets/signal/commit-0.svg" width="100%" alt="tactrune · ff016d2 · chore(stage5d): sanitize GRID stats, enforce provenance guards, and lock submission"></picture></a>
+<a href="https://github.com/nirmitmangal/tactrune/commit/7d987d24dbe3918dfc18b79fa115668a67808d94"><picture><source media="(max-width: 720px)" srcset="assets/signal/commit-1-mobile.svg"><img src="assets/signal/commit-1.svg" width="100%" alt="tactrune · 7d987d2 · test(stage4e): harden Playwright timeout and hydration wait for live URL"></picture></a>
+<a href="https://github.com/nirmitmangal/tactrune/commit/0d6943def90639e4f75609e579a5a54e50409ab8"><picture><source media="(max-width: 720px)" srcset="assets/signal/commit-2-mobile.svg"><img src="assets/signal/commit-2.svg" width="100%" alt="tactrune · 0d6943d · docs(stage4e): update README, benchmarks, dual replay splits, and JetBrains evidence"></picture></a>
+<a href="https://github.com/nirmitmangal/vowrivet/commit/632ddf9e5bbfa459238431211664ab25fc326390"><picture><source media="(max-width: 720px)" srcset="assets/signal/commit-3-mobile.svg"><img src="assets/signal/commit-3.svg" width="100%" alt="vowrivet · 632ddf9 · chore: ignore local Vercel credentials"></picture></a>
+<picture><source media="(max-width: 720px)" srcset="assets/signal/signature-mobile.svg"><img src="assets/signal/signature.svg" width="100%" alt="NM · Jaipur, India"></picture>
+<a href="https://github.com/nirmitmangal">GitHub</a> · <a href="https://www.linkedin.com/in/nirmit-mangal-tech">LinkedIn</a> · <a href="mailto:nirmitmangal7@gmail.com">Email</a>
 </div>

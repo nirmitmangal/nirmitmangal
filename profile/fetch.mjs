@@ -403,10 +403,12 @@ export function selectFeaturedProjects(repositories, pinnedNames, configFeatured
     selected.push(repo);
   };
 
-  for (const name of pinnedNames || []) {
-    pushRepo(byName.get(name.toLowerCase()));
+  // Explicit selection stays in editorial order regardless of pins or pushes.
+  if (configFeatured?.length) {
+    for (const name of configFeatured) pushRepo(byName.get(name.toLowerCase()));
+    return selected;
   }
-  for (const name of configFeatured || []) {
+  for (const name of pinnedNames || []) {
     pushRepo(byName.get(name.toLowerCase()));
   }
   for (const repo of repositories) {

@@ -53,15 +53,26 @@ test('all 26 dark and light SVGs pass strict safety, dimension, XML, and reduced
   }
 });
 
-test('README.md uses <picture> dark/light with light fallback and relative paths', async () => {
+test('Signal ships responsive panels with working links and script-free image sources', async () => {
   const readme = await fs.readFile(path.join(ROOT_DIR, 'README.md'), 'utf8');
-  assert.ok(readme.includes('prefers-color-scheme: dark'));
-  assert.ok(readme.includes('prefers-color-scheme: light'));
-
-  const assetRefs = [...readme.matchAll(/assets\/[a-z0-9-]+\.svg/g)].map((m) => m[0]);
-  assert.ok(assetRefs.length >= 28);
-  for (const rel of assetRefs) {
-    await fs.access(path.join(ROOT_DIR, rel));
+  for (const repo of ['TRACEWRAITH', 'ShipSignal', 'vowrivet']) {
+    assert.ok(readme.includes('href="https://github.com/nirmitmangal/' + repo + '"'));
+  }
+  assert.doesNotMatch(readme, /FIELDGUARD|paypal-intent/i);
+  assert.match(readme, /max-width: 720px/);
+  const refs = [...readme.matchAll(/(?:src|srcset)="(assets\/signal\/[a-z0-9-]+\.svg)"/g)];
+  assert.ok(refs.length >= 18);
+  for (const [, file] of refs) {
+    const source = await fs.readFile(path.join(ROOT_DIR, file), 'utf8');
+    assert.match(source, /^<svg /);
+    assert.match(source.trim(), /<\/svg>$/);
+    assert.doesNotMatch(source, /<foreignObject|<script|\shref=|\sonload=|https:\/\//i);
+    if (source.includes('<animate')) {
+      assert.match(source, /prefers-reduced-motion: reduce/);
+      assert.match(source, /repeatCount="indefinite"/);
+    }
+    if (file.includes('-mobile')) assert.match(source, /width="480"/);
+    assert.doesNotMatch(source, /NaN|undefined|Infinity/);
   }
 });
 

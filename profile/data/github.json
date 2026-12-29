@@ -2660,48 +2660,6 @@
       }
     },
     {
-      "name": "FIELDGUARD",
-      "description": "Privacy-first wildlife observation protection platform using Firebase Hybrid AI",
-      "url": "https://github.com/nirmitmangal/FIELDGUARD",
-      "stars": 0,
-      "forks": 0,
-      "createdAt": "2026-11-19T12:54:05Z",
-      "pushedAt": "2026-11-19T14:37:06Z",
-      "updatedAt": "2026-11-27T17:52:48Z",
-      "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178c6"
-      },
-      "topics": [],
-      "languages": {
-        "TypeScript": 272168,
-        "CSS": 10872,
-        "HTML": 362
-      }
-    },
-    {
-      "name": "paypal-intent",
-      "description": "AI-powered intention-driven commerce agent integrating PayPal Sandbox for intelligent, user-controlled purchasing workflows.",
-      "url": "https://github.com/nirmitmangal/paypal-intent",
-      "stars": 0,
-      "forks": 0,
-      "createdAt": "2026-11-07T15:58:41Z",
-      "pushedAt": "2026-11-11T21:37:05Z",
-      "updatedAt": "2026-11-11T22:37:10Z",
-      "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178c6"
-      },
-      "topics": [],
-      "languages": {
-        "TypeScript": 625444,
-        "Python": 74722,
-        "JavaScript": 7941,
-        "CSS": 1506,
-        "HTML": 1109
-      }
-    },
-    {
       "name": "ShipSignal",
       "description": "Engineering Risk Command Center for Jira",
       "url": "https://github.com/nirmitmangal/ShipSignal",
@@ -2722,6 +2680,28 @@
         "CSS": 3302,
         "HTML": 340,
         "Shell": 185
+      }
+    },
+    {
+      "name": "vowrivet",
+      "description": "Transaction-bound authorization for browser agents. Your terms. Set in stone.",
+      "url": "https://github.com/nirmitmangal/vowrivet",
+      "stars": 0,
+      "forks": 0,
+      "createdAt": "2026-12-24T15:12:40Z",
+      "pushedAt": "2026-12-25T13:41:43Z",
+      "updatedAt": "2026-12-24T15:21:42Z",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "topics": [],
+      "languages": {
+        "JavaScript": 1325310,
+        "TypeScript": 197478,
+        "CSS": 16088,
+        "PowerShell": 7254,
+        "HTML": 2194
       }
     }
   ],

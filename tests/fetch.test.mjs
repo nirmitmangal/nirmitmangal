@@ -199,3 +199,10 @@ test('update-profile.yml enforces minimal permissions, no-change guard, and loop
   assert.ok(yml.includes('[skip ci]'));
   assert.ok(yml.includes("github.actor != 'github-actions[bot]'"));
 });
+
+test('a curated profile keeps the configured order and excludes unrelated pins', () => {
+  const names = ['TRACEWRAITH', 'ShipSignal', 'vowrivet'];
+  const repos = ['other', ...names].reverse().map(name => ({ name }));
+  const featured = selectFeaturedProjects(repos, ['other'], names);
+  assert.deepEqual(featured.map(repo => repo.name), names);
+});
